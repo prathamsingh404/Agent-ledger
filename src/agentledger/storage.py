@@ -22,12 +22,12 @@ class Store:
             if c.execute("pragma journal_mode").fetchone()[0] != "delete":
                 raise ValueError("requires DELETE journal on local disk")
             v = c.execute("pragma user_version").fetchone()[0]
-            if v > 1:
+            if v > 2:
                 raise Corrupt("future database")
-            if not v:
+            for i in range(v+1,3):
                 c.executescript(
                     "BEGIN IMMEDIATE;"
-                    + Path(__file__).with_name("001.sql").read_text()
+                    + Path(__file__).with_name(f"{i:03}.sql").read_text()
                     + "COMMIT;"
                 )
 

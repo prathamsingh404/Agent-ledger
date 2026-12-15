@@ -31,7 +31,8 @@ def move(c,r,status,event,**data):
     emit(c,r,event,**data)
 
 class Engine:
-    def __init__(self,path,hook=lambda *args:None,lease=30):
+    def __init__(self,path,hook=lambda *args:None,lease=30,provider=None):
+        self.provider=provider
         self.db=Store(path)
         self.hook=hook
         self.lease=lease
@@ -99,9 +100,19 @@ class Engine:
                 self.owned(c,r,epoch)
                 emit(c,r,"Attempt",name=n,fingerprint=fp,attempt=uuid.uuid4().hex)
             self.hook("before_step",n)
-            if s["kind"]=="value":value=arg
+            if s["kind"]=="publish":
+                from .dispatch import dispatch
+                ok,value=dispatch(self,r,epoch,s,arg,fp)
+                if not ok:return
+                done[n]=value
+                self.hook("after_commit",n)
+                continue
+            if s["kind"] in ("local","value"):value=arg
             else:raise ValueError("unregistered step")
             with self.db.tx() as c:
+                if s["kind"]=="local":
+                    from .effects import operation
+                    c.execute("insert into records values(?,?,?)",(operation(r,n),r,canonical(value)))
                 self.finish(c,r,epoch,s,fp,value)
             done[n]=value
             self.hook("after_commit",n)
