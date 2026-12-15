@@ -25,4 +25,11 @@ jobs:
       - run: uv run --no-sync agentledger fault verify-suite results/recovery-suite
       - if: runner.os == 'Linux'
         run: uv run --no-sync agentledger fault suite .local/recovery-ci --full
+      - run: uv run --no-sync python examples/inbox.py
       - run: uv build --wheel
+      - name: Run the installed wheel outside the source tree
+        shell: bash
+        run: |
+          wheel=$(find dist -name '*.whl' -print -quit)
+          cd .venv
+          uv tool run --offline --python 3.12 --from "../$wheel" agentledger --db smoke.db demo ci
