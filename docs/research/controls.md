@@ -1,0 +1,5 @@
+# Runtime controls reviewed 2026-12-15
+
+* [AWS Builders' Library, Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and [Python 3.12 threading](https://docs.python.org/3.12/library/threading.html), documentation excerpts. Persist chosen due times. An Event can stop heartbeat polling. A timeout cannot prove that a process is dead.
+* [LangChain interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) and Permission to Retry (see literature review). A resume value is insufficient evidence for a different fingerprint. Duplicate matching votes return the stored outcome.
+* [CPython futures](https://docs.python.org/3.12/library/concurrent.futures.html) and [Ollama chat](https://docs.ollama.com/api/chat), living docs excerpts. Running tasks may finish after cancellation. Preserve possible remote effects. The optional client requests a single local response. Tests use a script, with no inference costs or claims about live models.
