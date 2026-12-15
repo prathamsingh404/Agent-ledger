@@ -1,9 +1,10 @@
-from contextlib import contextmanager, closing
-import sqlite3
 import json
+import sqlite3
 import time
+from contextlib import closing, contextmanager
 from pathlib import Path
-from .identity import digest, canonical
+
+from .identity import canonical, digest
 
 
 class Corrupt(ValueError):
@@ -22,9 +23,9 @@ class Store:
             if c.execute("pragma journal_mode").fetchone()[0] != "delete":
                 raise ValueError("requires DELETE journal on local disk")
             v = c.execute("pragma user_version").fetchone()[0]
-            if v > 3:
+            if v > 4:
                 raise Corrupt("future database")
-            for i in range(v+1,4):
+            for i in range(v + 1, 5):
                 c.executescript(
                     "BEGIN IMMEDIATE;"
                     + Path(__file__).with_name(f"{i:03}.sql").read_text()

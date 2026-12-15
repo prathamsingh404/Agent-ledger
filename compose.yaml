@@ -1,0 +1,12 @@
+services:
+  oracle:
+    image: python:3.12-slim
+    working_dir: /tmp
+    environment:
+      PYTHONPATH: /app
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./src:/app:ro
+    ports:
+      - "127.0.0.1:8057:8057"
+    command: ["python","-m","agentledger.service","--container","--lost"]

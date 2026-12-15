@@ -1,7 +1,9 @@
 import sqlite3
+
 import pytest
-from agentledger.storage import Store
+
 from agentledger.identity import canonical, digest
+from agentledger.storage import Store
 
 
 def test_lock_and_rollback(tmp_path):
