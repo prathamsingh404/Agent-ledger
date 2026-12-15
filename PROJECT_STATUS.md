@@ -94,3 +94,19 @@
 
 **Next milestone.** Framework adapter.
 
+## Phase 6 / Established comparison
+
+2026-12-15 at d13a7b1
+
+**Objective and research.** Reviewed LangGraph persistence, SQLite saver reference and issue scope in ADR 4.
+
+**Implementation and decisions.** LangGraph 1.3.3, saver 3.2.0, persistent thread and split research and publication nodes.
+
+**Tests, experiments and evidence.** Two WSL2 integration cases passed. Both sent twice, physical totals one keyed and two blind. Three preparation calls in each, keyed evidence equals Ledger.
+
+**Known failures, assumptions and outstanding scope.** Only matched application barriers. No evidence about distributed deployments. Different persistence granularity.
+
+**Review.** The unsafe application is a control. Local saver justified by service-free comparison. Matching receipts and fingerprints support workload equivalence.
+
+**Next milestone.** Generated transition checks and finite state search.
+
