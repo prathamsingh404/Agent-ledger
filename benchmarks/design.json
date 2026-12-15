@@ -1,0 +1,13 @@
+{
+ "version": 1, "seed": 1215, "blocks": 4, "deadline": 30, "lease_seconds": 0.45,
+ "arms": [
+ ["ledger","idempotent","none"], ["memory","idempotent","none"],
+ ["checkpoint","idempotent","none"], ["graph","idempotent","none"],
+ ["ledger","idempotent","provider_commit"], ["memory","idempotent","provider_commit"],
+ ["checkpoint","idempotent","provider_commit"], ["graph","idempotent","provider_commit"],
+ ["ledger","unknown","provider_commit"], ["ledger","reconcile","provider_commit"],
+ ["memory","blind","provider_commit"], ["graph","blind","provider_commit"],
+ ["checkpoint","blind","provider_commit"], ["checkpoint","blind","random"],
+ ["ledger","idempotent","after_plan"]
+ ], "workers":[1,2,4], "jobs":8
+}
