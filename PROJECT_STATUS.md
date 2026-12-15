@@ -78,3 +78,19 @@
 
 **Next milestone.** FailureLab scenarios and independent checks.
 
+## Phase 5 / FailureLab
+
+2026-12-15 at ef4ca74
+
+**Objective and research.** Rechecked Agent Durability Lab triad, Antithesis docs and CPython multiprocessing kill semantics.
+
+**Implementation and decisions.** Scenario validation, virtual heap, simulator-only reduction, pipe acknowledgements, parent kill and provider oracle. B0 memory and B1 checkpoints.
+
+**Tests, experiments and evidence.** 50 simulated seeds checked on Windows. Six Linux process tests passed with both unsafe controls detected, safe blocking, replay and a missed barrier labelled inconclusive.
+
+**Known failures, assumptions and outstanding scope.** Schedule replay preserves configuration only. No OS determinism. Provider is a second file. Container environment unavailable.
+
+**Review.** Independent effects observed before restart. Missing barriers never pass. Only synthetic inputs enter traces. Simulated reductions establish duplicate count equivalence alone.
+
+**Next milestone.** Framework adapter.
+
