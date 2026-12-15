@@ -1,0 +1,3 @@
+# 4. Match the application boundary
+
+Reviewed LangChain [persistence](https://docs.langchain.com/oss/python/langgraph/persistence) and [SqliteSaver](https://reference.langchain.com/python/langgraph.checkpoint.sqlite/SqliteSaver) documentation and issue 9106 (report only), 2026-12-15. Tested versions in uv.lock. A stable thread, sync persistence and a separate publish node allow a restart with None. SQLite saver targets local use. Synthetic workflows only. The checkpoint and graph baselines group preparation into one step. Ledger durably commits each constituent. Match only after preparation or inside publishing. Blind publication is an unsafe application control. No upstream defect is inferred.
