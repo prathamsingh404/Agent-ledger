@@ -36,7 +36,8 @@ def move(c,r,status,event,**data):
     emit(c,r,event,**data)
 
 class Engine:
-    def __init__(self,path,hook=lambda *args:None,lease=30,provider=None):
+    def __init__(self,path,hook=lambda *args:None,lease=30,provider=None,policy='1'):
+        self.policy=policy
         self.provider=provider
         self.db=Store(path)
         self.hook=hook
@@ -67,6 +68,8 @@ class Engine:
         self.hook("before_acquire",r)
         with self.db.tx() as c:
             t=time.time()
+            from .controls import wake
+            wake(c,r,t)
             a=c.execute("""select * from runs where (? is null or id=?) and due<=?
              and (status='queued' or (status='running' and expires<=?))
              order by due,created,id limit 1""",(r,r,t,t)).fetchone()
@@ -104,6 +107,8 @@ class Engine:
                 continue
             with self.db.tx() as c:
                 self.owned(c,r,epoch)
+                from .controls import allow
+                if not allow(self,c,r,s,fp,arg):return
                 if attempts(c,r,n)>=s.get("attempts",3) or a_budget(c,r):
                     unknown=c.execute("select 1 from effects where run=? and state in ('unknown','dispatched','blocked')",(r,)).fetchone()
                     move(c,r,"blocked" if unknown else "failed","Exhausted",name=n)
@@ -117,7 +122,7 @@ class Engine:
                 done[n]=value
                 self.hook("after_commit",n)
                 continue
-            if s["kind"] in ("local","value"):value=arg
+            if s["kind"] in ("local","value","timer"):value=arg
             else:raise ValueError("unregistered step")
             with self.db.tx() as c:
                 if s["kind"]=="local":

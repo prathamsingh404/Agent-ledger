@@ -24,6 +24,8 @@ def dispatch(e,r,epoch,s,arg,fp):
     e.hook("after_intent",op)
     with e.db.tx() as c:
         e.owned(c,r,epoch)
+        from .controls import allow
+        if not allow(e,c,r,s,fp,arg):return False,None
         effect=c.execute("select * from effects where op=?",(op,)).fetchone()
         state=effect["state"]
         start=effect["started"]
