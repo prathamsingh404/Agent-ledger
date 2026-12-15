@@ -71,10 +71,20 @@ def parser():
     f = sub.add_parser("fault")
     f.add_argument(
         "action",
-        choices=["run", "replay", "audit", "simulate", "minimize", "capabilities"],
+        choices=[
+            "run",
+            "replay",
+            "suite",
+            "verify-suite",
+            "audit",
+            "simulate",
+            "minimize",
+            "capabilities",
+        ],
     )
     f.add_argument("path", nargs="?")
     f.add_argument("--output")
+    f.add_argument("--full", action="store_true")
     f.add_argument("--seed", type=int, default=42)
     f.add_argument(
         "--mode",
@@ -133,6 +143,12 @@ def fault(a):
         return {"faults": minimize(a.seed, a.mode, a.faults.split(","))}
     if not a.path:
         raise ValueError("supply path")
+    if a.action in ("suite", "verify-suite"):
+        from .failurelab.suite import run_suite, verify_suite
+
+        return (
+            run_suite(a.path, a.full) if a.action == "suite" else verify_suite(a.path)
+        )
     if a.action == "audit":
         from .failurelab.audit import audit
 
