@@ -36,7 +36,10 @@ def move(c,r,status,event,**data):
     emit(c,r,event,**data)
 
 class Engine:
-    def __init__(self,path,hook=lambda *args:None,lease=30,provider=None,policy='1'):
+    def __init__(self,path,hook=lambda *args:None,lease=30,provider=None,policy='1',model=None,tools=None):
+        from .tools import registry
+        self.tools=registry() if tools is None else tools
+        self.model=model
         self.policy=policy
         self.provider=provider
         self.db=Store(path)
@@ -122,7 +125,11 @@ class Engine:
                 done[n]=value
                 self.hook("after_commit",n)
                 continue
-            if s["kind"] in ("local","value","timer"):value=arg
+            if s["kind"] in ("model","tool"):
+                from .tools import invoke
+                ok,value=invoke(self,r,epoch,s,arg)
+                if not ok:return
+            elif s["kind"] in ("local","value","timer"):value=arg
             else:raise ValueError("unregistered step")
             with self.db.tx() as c:
                 if s["kind"]=="local":
