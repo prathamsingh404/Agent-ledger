@@ -9,6 +9,9 @@ description = "Local durable workflows and provider-side recovery experiments"
 requires-python = ">=3.12,<3.15"
 dependencies = []
 
+[project.scripts]
+agentledger = "agentledger.cli:main"
+
 [project.optional-dependencies]
 graph = ["langgraph>=1,<2","langgraph-checkpoint-sqlite>=3,<5"]
 bench = ["psutil>=6"]
