@@ -86,7 +86,7 @@ class Engine:
         self.provider = provider
         self.db = Store(path)
         self.hook = hook
-        if not lease > 0:
+        if not 0 < lease <= 86400:
             raise ValueError("lease")
         self.lease = lease
         self.worker = uuid.uuid4().hex
@@ -110,6 +110,9 @@ class Engine:
                         f"{r} seq={old['seq']} version={p['version']} expected={old['fingerprint']} observed={fp}"
                     )
                 return
+            from .validation import check_plan
+
+            check_plan(self, p)
             if p["version"] != "1":
                 raise Divergence("unsupported plan version")
             c.execute(
@@ -144,7 +147,18 @@ class Engine:
             if not a:
                 return None
             r = a["id"]
-            validate(c, r)
+            events = validate(c, r)
+            from .validation import target
+
+            bindings = [x["data"]["target"] for x in events if x["kind"] == "Bound"]
+            if bindings and digest(target(self.provider)) != bindings[0]:
+                raise Divergence("destination changed")
+            if not bindings and any(
+                step["kind"] == "publish" for step in json.loads(a["plan"])["steps"]
+            ):
+                if self.provider is None:
+                    raise ValueError("provider required")
+                emit(c, r, "Bound", target=digest(target(self.provider)))
             c.execute(
                 "update runs set owner=?,epoch=epoch+1,status='running',expires=? where id=?",
                 (self.worker, t + self.lease, r),

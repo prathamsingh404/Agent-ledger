@@ -11,6 +11,8 @@ class Rejected(Exception):
 
 
 class Provider(Protocol):
+    identity: str
+
     def send(
         self,
         op: str,

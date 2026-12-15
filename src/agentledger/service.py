@@ -51,6 +51,7 @@ def server(path, port=0, fault="", visibility=0, delay=0, host="127.0.0.1"):
 class HTTP:
     def __init__(self, port):
         self.port = port
+        self.identity = f"loopback:{port}"
 
     def request(self, path, body):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)

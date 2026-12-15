@@ -10,6 +10,9 @@ from .identity import canonical
 
 class Destination:
     def __init__(self, path, hook=lambda *a: None, *, fault="", visibility=0, delay=0):
+        from pathlib import Path
+
+        self.identity = "sqlite:" + str(Path(path).resolve())
         self.path = path
         self.hook = hook
         self.fault = fault

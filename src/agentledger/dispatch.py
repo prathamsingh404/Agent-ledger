@@ -71,6 +71,7 @@ def dispatch(e, r, epoch, s, arg, fp):
         )
     e.hook("before_dispatch", op)
     failure = "unknown"
+    error_type = "rejected"
     try:
         if action == "lookup":
             value = e.provider.lookup(op, fp)
@@ -88,8 +89,8 @@ def dispatch(e, r, epoch, s, arg, fp):
     except Rejected:
         if state in ("prepared", "rejected"):
             failure = "rejected"
-    except Exception:
-        pass
+    except Exception as ex:
+        error_type = type(ex).__name__
     else:
         e.hook("after_response", op)
         with e.db.tx() as c:
@@ -113,7 +114,7 @@ def dispatch(e, r, epoch, s, arg, fp):
     with e.db.tx() as c:
         e.owned(c, r, epoch)
         c.execute("update effects set state=? where op=?", (failure, op))
-        emit(c, r, "Outcome", op=op, state=failure)
+        emit(c, r, "Outcome", op=op, state=failure, error=error_type)
         if action == "lookup" or (
             failure == "unknown" and contract.mode not in ("reconcile", "idempotent")
         ):
