@@ -81,6 +81,7 @@ def serve(e, stop, concurrency=1, interval=0.15):
                     sqlite3.SQLITE_BUSY,
                     sqlite3.SQLITE_LOCKED,
                 ):
+                    stop.set()
                     raise
                 stop.wait(interval)
             except BaseException:

@@ -40,7 +40,7 @@ def demo():
     )
 
 
-def a_budget(c, r):
+def exhausted_workflow_budget(c, r):
     return row(c, r)["epoch"] > 10000
 
 
@@ -210,7 +210,9 @@ class Engine:
 
                 if not allow(self, c, r, s, fp, arg):
                     return
-                if attempts(c, r, n) >= s.get("attempts", 3) or a_budget(c, r):
+                if attempts(c, r, n) >= s.get(
+                    "attempts", 3
+                ) or exhausted_workflow_budget(c, r):
                     unknown = c.execute(
                         "select 1 from effects where run=? and state in ('unknown','dispatched','blocked')",
                         (r,),

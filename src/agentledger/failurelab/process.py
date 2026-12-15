@@ -27,6 +27,10 @@ def revision():
 
 
 def child(path, s, pipe):
+    import os
+
+    for flag in ("LANGCHAIN_TRACING", "LANGCHAIN_TRACING_V2", "LANGSMITH_TRACING"):
+        os.environ[flag] = "false"
     seen = 0
     lock = threading.Lock()
 

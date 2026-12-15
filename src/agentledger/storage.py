@@ -98,6 +98,7 @@ def validate(c, r):
     if digest(plan) != a["fingerprint"]:
         raise Corrupt("plan")
     expected = {}
+    operations: dict[str, list] = {}
     events = []
     for i, e in enumerate(
         c.execute("select * from events where run=? order by seq", (r,)), 1
@@ -113,11 +114,36 @@ def validate(c, r):
         d = p["data"]
         if i == 1 and (e["kind"] != "Created" or d["plan"] != a["fingerprint"]):
             raise Corrupt("creation")
+        kind = e["kind"]
+        if kind == "Intent":
+            operations[d["op"]] = [d["name"], d["fp"], "prepared"]
+        elif kind in ("Dispatch", "Lookup", "Outcome", "OperatorReceipt", "Decision"):
+            op = d["op"]
+            if op not in operations:
+                raise Corrupt("missing intent")
+            if kind in ("Dispatch", "Lookup"):
+                operations[op][2] = "dispatched"
+            elif kind == "Outcome":
+                operations[op][2] = d["state"]
+            elif kind == "OperatorReceipt" or d.get("action") == "accept":
+                operations[op][2] = "confirmed"
+            elif d.get("action") == "block" and d["reason"] != "no_proof":
+                operations[op][2] = "blocked"
+        elif kind == "Cancelled":
+            for entry in operations.values():
+                if entry[2] == "dispatched":
+                    entry[2] = "unknown"
         if e["kind"] == "CompletedStep":
             if d["name"] in expected:
                 raise Corrupt("double completion")
             expected[d["name"]] = [d["fingerprint"], d["result"]]
         events.append(dict(seq=i, kind=e["kind"], **p))
+    persisted = {
+        x["op"]: [x["name"], x["fp"], x["state"]]
+        for x in c.execute("select * from effects where run=?", (r,))
+    }
+    if operations != persisted:
+        raise Corrupt("effect projection")
     actual = {
         s["name"]: [s["fingerprint"], digest(json.loads(s["result"]))]
         for s in c.execute("select * from steps where run=?", (r,))

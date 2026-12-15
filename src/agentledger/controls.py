@@ -124,8 +124,14 @@ def reconcile(e, r, name):
     import json
 
     from .engine import move
+    from .identity import digest
+    from .storage import Divergence, validate
+    from .validation import target
 
     with e.db.tx(False) as c:
+        bindings = [v["data"]["target"] for v in validate(c, r) if v["kind"] == "Bound"]
+        if bindings != [digest(target(e.provider))]:
+            raise Divergence("destination changed")
         a = c.execute(
             "select * from effects where run=? and name=?", (r, name)
         ).fetchone()
@@ -143,7 +149,10 @@ def reconcile(e, r, name):
         run = row(c, r)
         if run["status"] not in ("blocked", "cancelled"):
             raise ValueError("changed state")
-        if a["state"] == "confirmed":
+        if (
+            c.execute("select state from effects where op=?", (a["op"],)).fetchone()[0]
+            == "confirmed"
+        ):
             return True
         c.execute(
             "update effects set state='confirmed',receipt=? where op=?",
@@ -151,8 +160,6 @@ def reconcile(e, r, name):
         )
         emit(c, r, "OperatorReceipt", op=a["op"], receipt=receipt["receipt"])
         if run["status"] == "blocked":
-            from .identity import digest
-
             if not any(s["name"] == name for s in json.loads(run["plan"])["steps"]):
                 raise ValueError("plan")
             c.execute(

@@ -19,6 +19,8 @@ def violations(evidence, result, events):
     terminal = False
     intent = None
     votes = {}
+    approved: dict = {}
+    fingerprints: dict = {}
     for i, event in enumerate(events, 1):
         kind = event["kind"]
         d = event["data"]
@@ -34,6 +36,13 @@ def violations(evidence, result, events):
             bad.add("I9")
         if kind in ("Completed", "Cancelled", "Failed"):
             terminal = kind
+        if kind == "Attempt":
+            if fingerprints.setdefault(name, d["fingerprint"]) != d["fingerprint"]:
+                bad.add("I10")
+            if name in votes and approved.get(name) != d["fingerprint"]:
+                bad.add("I8")
+        if kind == "ApprovalDecision" and d["decision"] == "granted":
+            approved[name] = d["fp"]
         if kind == "Attempt" and name in completed:
             bad.add("I2")
         if kind == "CompletedStep":
