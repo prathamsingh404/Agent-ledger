@@ -1,0 +1,101 @@
+{
+  "python": "3.12.11",
+  "checker": "BFS-1",
+  "workers": 2,
+  "steps": 1,
+  "runs": [
+    {
+      "keyed": true,
+      "unsafe": "",
+      "states": 84,
+      "transitions": 146,
+      "failures": {}
+    },
+    {
+      "keyed": false,
+      "unsafe": "",
+      "states": 60,
+      "transitions": 97,
+      "failures": {}
+    },
+    {
+      "keyed": true,
+      "unsafe": "fence",
+      "states": 84,
+      "transitions": 160,
+      "failures": {
+        "stale": [
+          "claim A",
+          "a prepare",
+          "a dispatch",
+          "lease expires",
+          "a provider applies",
+          "a commit"
+        ],
+        "overwritten": [
+          "claim A",
+          "a prepare",
+          "a dispatch",
+          "lease expires",
+          "claim B",
+          "a provider applies",
+          "b prepare",
+          "b dispatch",
+          "b provider applies",
+          "b commit",
+          "a commit"
+        ]
+      }
+    },
+    {
+      "keyed": true,
+      "unsafe": "dedup",
+      "states": 72,
+      "transitions": 126,
+      "failures": {
+        "duplicate": [
+          "claim A",
+          "a prepare",
+          "a dispatch",
+          "lease expires",
+          "claim B",
+          "a provider applies",
+          "b prepare",
+          "b dispatch",
+          "b provider applies"
+        ]
+      }
+    },
+    {
+      "keyed": false,
+      "unsafe": "retry",
+      "states": 60,
+      "transitions": 100,
+      "failures": {
+        "ambiguous retry": [
+          "claim A",
+          "a prepare",
+          "a dispatch",
+          "lease expires",
+          "claim B",
+          "b prepare",
+          "b dispatch"
+        ]
+      }
+    },
+    {
+      "keyed": true,
+      "unsafe": "approval",
+      "states": 84,
+      "transitions": 152,
+      "failures": {
+        "unauthorized": [
+          "claim A",
+          "change binding",
+          "a prepare",
+          "a dispatch"
+        ]
+      }
+    }
+  ]
+}
