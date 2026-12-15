@@ -126,3 +126,19 @@
 
 **Next milestone.** Freeze and measure.
 
+## Phase 8 / Experimental campaign
+
+2026-12-15 at 59c5e24
+
+**Objective and research.** Frozen design fb6bd20, measured clean commit 17bd2d0. Protocol in docs/methodology.md.
+
+**Implementation and decisions.** Paired process trials plus worker batches and takeover. Separate warmups, unique raw folder and independent verifier.
+
+**Tests, experiments and evidence.** WSL2 verifier passed. 60 measured trials, 40 passes, 14 violations in unsafe controls, 4 safe blocks and 2 inconclusive. 96 batch jobs completed, 4 stale writes rejected.
+
+**Known failures, assumptions and outstanding scope.** Warm caches, synthetic workload, n=4. Cold process times include import overhead. Two missed random injections. Initial cross-volume clone failed before execution, retried using a local copy without hardlinks.
+
+**Review.** No framework bug inferred. Single writer limits concurrency. Evidence supports conditional duplicate avoidance, not absolute performance or production claims.
+
+**Next milestone.** Package and documentation gates.
+
