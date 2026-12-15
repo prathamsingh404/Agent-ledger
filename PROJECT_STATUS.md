@@ -142,3 +142,18 @@
 
 **Next milestone.** Package and documentation gates.
 
+## Phase 9 / Research candidate
+
+2026-12-15 at baf5d0f, plus candidate metadata and line-ending normalization in this checkpoint.
+
+**Objective and research.** Prepare a reproducible handoff against the frozen campaign, annotated sources, implementation decisions and all 25 acceptance items in docs/acceptance.md.
+
+**Implementation and decisions.** Added the CLI suite, example, analysis, trust model, evidence map, report, upstream candidates, CI checks and install metadata. The declared scope is a local Python research candidate. Review found that a missing effect row could hide an admitted operation and that a manual receipt lookup could be directed at another provider. Storage now validates the effect projection and manual reads check the original destination. Tests in test_fault_catalog.py cover both. Raw observations remain pinned to the earlier measured revision.
+
+**Tests, experiments and evidence.** Windows Python 3.12.11 and WSL2 Python 3.12.3 each passed 72 tests. Ruff and mypy passed. Built the source distribution and wheel, installed the wheel alone in a new Windows environment outside the checkout, ran the three-step demo, response loss example, real fault run and replay. Replay matched. README SDK example and internal links checked. Raw verifier reproduced the outcomes. Recomputed BFS output matched stored JSON. uv audit checked 57 packages with no known findings. Every tracked detect-secrets hit was matched to a generated hexadecimal ID or digest in synthetic raw evidence.
+
+**Known failures, assumptions and remaining work.** No container runtime present and local Ollama endpoint unavailable. Limitations in docs/limitations.md remain. No public package publication or third-party actions. A clean wheel check cannot establish production safety.
+
+**Review.** The implementation is local and contract dependent. The strongest evidence comes from independent rows and unsafe controls. Idempotency already solves much of the tested problem. A basic checkpoint is simpler and faster here. The model and simulator are bounded. Neither replaces process testing. Externally visible effects still depend on stable provider behavior. Each optional dependency serves testing, measurement or the comparison. The README describes reproducible commands. No claim of universal delivery, formal proof or independent adoption.
+
+**Next milestone.** Candidate tag and repository verification. Investigate container fault testing, longer-lived comparison workers and delayed remote clients before expanding the guarantee.
