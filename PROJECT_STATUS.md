@@ -62,3 +62,19 @@
 
 **Next milestone.** Durable controls and workloads.
 
+## Phase 4 / Agent controls
+
+2026-12-15 at 063b83e
+
+**Objective and research.** Consulted model and interrupt references in docs/research/controls.md.
+
+**Implementation and decisions.** Persist grants, timers and model results. Admit cancellation by transaction order. Registered synthetic toolkit and local chat client.
+
+**Tests, experiments and evidence.** 31 WSL tests passed plus Windows offline approval kill. A second process voted, all five prior model/tool calls remained single and the report appeared once.
+
+**Known failures, assumptions and outstanding scope.** Ollama unexecuted. Local identity is asserted. Tool timeout checks elapsed duration and cannot interrupt trusted Python.
+
+**Review.** A remote call admitted before cancellation may still finish. Check actual counts, not prompt reproducibility. Compensation adds an independently approved record.
+
+**Next milestone.** FailureLab scenarios and independent checks.
+
