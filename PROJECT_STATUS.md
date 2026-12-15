@@ -30,3 +30,19 @@
 
 **Next milestone.** External outcomes.
 
+## Phase 2 / External outcomes
+
+2026-12-15 at 6aaf7e7
+
+**Objective and research.** Review key retention and late arrivals in ADR 3.
+
+**Implementation and decisions.** Intent and receipt transactions, pure policy, separate SQL oracle, local atomic writes.
+
+**Tests, experiments and evidence.** 10 tests passed on Windows and WSL2. Three additional Windows kills produced one keyed effect, one blocked unknown and two unsafe effects.
+
+**Known failures, assumptions and outstanding scope.** Synthetic provider only. Retries still need a budget. In-flight senders can outlive a lease.
+
+**Review.** Actual publications survive process exit. Lost response is a separate exception test. A later rejection never clears prior uncertainty. No global exactly-once claim.
+
+**Next milestone.** Fenced queue and retry limits.
+
