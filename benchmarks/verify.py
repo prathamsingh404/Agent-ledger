@@ -8,6 +8,8 @@ from pathlib import Path
 
 
 def verify(folder):
+    if not __debug__:
+        raise RuntimeError("verification requires assertions enabled")
     folder = Path(folder)
     meta = json.loads((folder / "manifest.json").read_text())
     assert (
@@ -40,11 +42,24 @@ def verify(folder):
         assert a["git_commit"] == meta["git_commit"]
         k = (s["framework"], s["contract"], s["barrier"])
         coverage[(a["block"], k)] += 1
+        if a.get("format") == 2:
+            from agentledger.failurelab.audit import audit
+
+            report = audit(a)
+            if report["errors"] and not (
+                k[2] == "random"
+                and report["errors"] == ["fault did not fire"]
+                and a["result"] == "INCONCLUSIVE"
+            ):
+                raise AssertionError(report)
         if not a["block"]:
             continue
         totals[a["result"]] += 1
         ev = a["evidence"]
         if k[2] == "random":
+            assert a["result"] in ("INCONCLUSIVE", "PASS", "SAFETY_VIOLATION")
+            assert (a["result"] == "INCONCLUSIVE") == (not a["fired"])
+            assert len(ev["effects"]) == 1 + (a["result"] == "SAFETY_VIOLATION")
             continue
         if k[2] == "provider_commit":
             assert a["fired"] and a["exitcode"] != 0

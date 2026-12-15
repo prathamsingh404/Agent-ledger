@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "full": true,
+  "git_commit": "0b18bf4fbd5393b8f9d40c6048188b65d1c7937c",
+  "sha256": [
+    "df7fb246b4ec30eaf6fc272abda627ad8df5ca05ea7a05e77be0d47cafac71e5",
+    "1d76676d6a76f782c34afeb5d91f38fcae6b32973e6f6546c4dfa6f236db5f35",
+    "ac72bd4eb9a63d14b58c2e6e8e35ee056a4725551bec70b8068be798e1dd5869",
+    "5c64ff45922e54d99bd68dedaf7174dc1432905e0d9fcdde4bada73fb844b547",
+    "2b99987d8421f0f34c00a82d088afb22dd414e07227f53d8abe42533c01ccdd4",
+    "2de73f02e62307e6a6bc6c30bc2d708334a03a3a4f9257976bce3d80ab29062e",
+    "fed3526dc9fc00a3042c447d8dde0b4bd79177210da6356f3d62f596140d37d3",
+    "eaa9928e5c7a041005074d023f9b120e1da99eebf0fac1b1fb75e3e9acecee8a",
+    "175492fdcdb39359ce13967177bfa28f771a9772323c34e4440b9596173a4d51",
+    "6a503dbb4ee07b073303a1bcaf1bcdf8a7e1a3d364dea79d8ed6eb20aef43735",
+    "ef87325f6598b320600e93656489eedac4297d5eda8ee40f25c755628ae3a069"
+  ],
+  "finished": "2026-12-15T09:27:56.513927+00:00",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+}

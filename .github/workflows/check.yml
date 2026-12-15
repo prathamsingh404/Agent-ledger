@@ -21,4 +21,8 @@ jobs:
       - run: uv run --no-sync python -m pytest -q
       - run: uv run --no-sync python examples/recovery.py
       - run: uv run --no-sync python benchmarks/verify.py results/raw/a6b61a9621b94b509376d9bacb09069b
+      - run: uv run --no-sync python benchmarks/verify.py results/raw/29d428f70bdf46568bb9f2bff8570f7e
+      - run: uv run --no-sync agentledger fault verify-suite results/recovery-suite
+      - if: runner.os == 'Linux'
+        run: uv run --no-sync agentledger fault suite .local/recovery-ci --full
       - run: uv build --wheel

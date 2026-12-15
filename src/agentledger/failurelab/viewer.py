@@ -17,6 +17,10 @@ footer{color:#55656c;overflow-wrap:anywhere}summary:hover{background:#ecf3ee}
 """
 
 
+def count(n, noun):
+    return f"{n} {noun}" + ("" if n == 1 else "s")
+
+
 def write(root, meta, traces, rows):
     matched = sum(r["matched"] for r in rows)
     html = [
@@ -33,12 +37,24 @@ def write(root, meta, traces, rows):
         status = escape(trace["result"])
         terms = "Matched" if row["matched"] else "Unexpected"
         title = escape(row["name"])
-        detail = escape(", ".join(trace["violations"]) or "None detected")
+        meanings = {
+            "I6": "Extra or missing publication",
+            "WRONG_BODY": "Saved content differs from the requested text",
+            "MISSING_WRITE": "An expected publication is missing",
+            "INVALID_RECEIPT": "The receipt has no matching publication",
+        }
+        detail = escape(
+            " / ".join(
+                f"{key} - {meanings.get(key, 'Check raw evidence')}"
+                for key in trace["violations"]
+            )
+            or "None detected"
+        )
         html.append(f"""<details><summary><b>{i:02} &nbsp; {title}</b>
-        <span>{len(ev.get("requests", []))} requests · {len(ev.get("effects", []))} writes</span>
+        <span>{count(len(ev.get("requests", [])), "request")} · {count(len(ev.get("effects", [])), "write")}</span>
         <em class="{status}">{status.replace("_", " ")}</em></summary><section>
         <strong>{terms} · expected {escape(row["expected"])}</strong>
-        <p>Violation codes &nbsp; {detail}<br>Receipts returned &nbsp; {len(trace.get("receipts", {}))}</p><ol>""")
+        <p>Checks &nbsp; {detail}<br>Receipts returned &nbsp; {len(trace.get("receipts", {}))}</p><ol>""")
         last = 1
         for point in trace["trace"]:
             if point["actor"] != last:

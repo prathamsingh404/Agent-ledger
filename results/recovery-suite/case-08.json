@@ -1,0 +1,176 @@
+{
+  "scenario": {
+    "name": "LangGraph with key",
+    "version": 1,
+    "seed": 42,
+    "framework": "graph",
+    "contract": "idempotent",
+    "barrier": "provider_commit",
+    "occurrence": 1,
+    "deadline": 60,
+    "expected_effects": 1,
+    "control": "normal",
+    "transport": "sqlite"
+  },
+  "format": 2,
+  "git_commit": "0b18bf4fbd5393b8f9d40c6048188b65d1c7937c",
+  "trace": [
+    {
+      "index": 0,
+      "elapsed": 4.5879175900000035,
+      "actor": 1,
+      "barrier": "ready",
+      "subject": "trial",
+      "wall": 1797326857.2319107
+    },
+    {
+      "index": 1,
+      "elapsed": 4.638129055,
+      "actor": 1,
+      "barrier": "after_plan",
+      "subject": "facts",
+      "wall": 1797326857.281785
+    },
+    {
+      "index": 2,
+      "elapsed": 4.644164867999997,
+      "actor": 1,
+      "barrier": "provider_commit",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326857.2881532
+    },
+    {
+      "index": 3,
+      "elapsed": 6.322390149999997,
+      "actor": 2,
+      "barrier": "ready",
+      "subject": "trial",
+      "wall": 1797326858.9664297
+    },
+    {
+      "index": 4,
+      "elapsed": 6.327013315000002,
+      "actor": 2,
+      "barrier": "after_plan",
+      "subject": "facts",
+      "wall": 1797326858.9710908
+    },
+    {
+      "index": 5,
+      "elapsed": 6.336515669999997,
+      "actor": 2,
+      "barrier": "provider_commit",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326858.9806247
+    },
+    {
+      "index": 6,
+      "elapsed": 6.336579729,
+      "actor": 2,
+      "barrier": "after_response",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326858.9808047
+    }
+  ],
+  "fired": true,
+  "result": "PASS",
+  "violations": [],
+  "version": "1.3.3",
+  "exitcode": -9,
+  "at_kill": {
+    "requests": [
+      {
+        "attempt": "1b49604ae26d44eabf4ccb02286ae819",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "t": 1797326857.283389
+      }
+    ],
+    "effects": [
+      {
+        "id": 1,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      }
+    ],
+    "calls": [
+      {
+        "name": "trial/plan",
+        "category": "model",
+        "t": 1797326857.2575932
+      },
+      {
+        "name": "trial/docs",
+        "category": "tool",
+        "t": 1797326857.2625537
+      },
+      {
+        "name": "trial/facts",
+        "category": "tool",
+        "t": 1797326857.2674823
+      }
+    ]
+  },
+  "evidence": {
+    "requests": [
+      {
+        "attempt": "1b49604ae26d44eabf4ccb02286ae819",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "t": 1797326857.283389
+      },
+      {
+        "attempt": "bb5430b88e5e495f8df82431d58037b0",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "t": 1797326858.972222
+      }
+    ],
+    "effects": [
+      {
+        "id": 1,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      }
+    ],
+    "calls": [
+      {
+        "name": "trial/plan",
+        "category": "model",
+        "t": 1797326857.2575932
+      },
+      {
+        "name": "trial/docs",
+        "category": "tool",
+        "t": 1797326857.2625537
+      },
+      {
+        "name": "trial/facts",
+        "category": "tool",
+        "t": 1797326857.2674823
+      }
+    ]
+  },
+  "elapsed": 6.780064883000001,
+  "recovery": 2.1178102129999985,
+  "receipts": {
+    "publish": {
+      "receipt": 1,
+      "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89"
+    }
+  },
+  "result_digests": {
+    "publish": "5a8e12495563178302373f082306c0f57f34ce89ae02609e8f85ab82f81f2e32"
+  },
+  "status": "completed",
+  "events": [],
+  "resumed": null
+}

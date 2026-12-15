@@ -1,0 +1,644 @@
+{
+  "scenario": {
+    "name": "No safe retry",
+    "version": 1,
+    "seed": 42,
+    "framework": "ledger",
+    "contract": "unknown",
+    "barrier": "provider_commit",
+    "occurrence": 1,
+    "deadline": 15,
+    "expected_effects": 1,
+    "control": "normal",
+    "transport": "sqlite"
+  },
+  "format": 2,
+  "git_commit": "0b18bf4fbd5393b8f9d40c6048188b65d1c7937c",
+  "trace": [
+    {
+      "index": 0,
+      "elapsed": 0.19235917700000016,
+      "actor": 1,
+      "barrier": "ready",
+      "subject": "trial",
+      "wall": 1797326850.011422
+    },
+    {
+      "index": 1,
+      "elapsed": 0.19283652200000034,
+      "actor": 1,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.0120535
+    },
+    {
+      "index": 2,
+      "elapsed": 0.19839997399999731,
+      "actor": 1,
+      "barrier": "after_acquire",
+      "subject": "trial",
+      "wall": 1797326850.017532
+    },
+    {
+      "index": 3,
+      "elapsed": 0.2041310199999984,
+      "actor": 1,
+      "barrier": "before_step",
+      "subject": "plan",
+      "wall": 1797326850.0232973
+    },
+    {
+      "index": 4,
+      "elapsed": 0.21041212600000136,
+      "actor": 1,
+      "barrier": "before_commit",
+      "subject": "plan",
+      "wall": 1797326850.0295503
+    },
+    {
+      "index": 5,
+      "elapsed": 0.21483309500000303,
+      "actor": 1,
+      "barrier": "after_commit",
+      "subject": "plan",
+      "wall": 1797326850.03397
+    },
+    {
+      "index": 6,
+      "elapsed": 0.2209122739999998,
+      "actor": 1,
+      "barrier": "before_step",
+      "subject": "docs",
+      "wall": 1797326850.040066
+    },
+    {
+      "index": 7,
+      "elapsed": 0.22801220200000216,
+      "actor": 1,
+      "barrier": "before_commit",
+      "subject": "docs",
+      "wall": 1797326850.0470371
+    },
+    {
+      "index": 8,
+      "elapsed": 0.23416748700000056,
+      "actor": 1,
+      "barrier": "after_commit",
+      "subject": "docs",
+      "wall": 1797326850.0531356
+    },
+    {
+      "index": 9,
+      "elapsed": 0.239145551,
+      "actor": 1,
+      "barrier": "before_step",
+      "subject": "facts",
+      "wall": 1797326850.0582805
+    },
+    {
+      "index": 10,
+      "elapsed": 0.24634971900000124,
+      "actor": 1,
+      "barrier": "before_commit",
+      "subject": "facts",
+      "wall": 1797326850.0654855
+    },
+    {
+      "index": 11,
+      "elapsed": 0.25044254299999835,
+      "actor": 1,
+      "barrier": "after_commit",
+      "subject": "facts",
+      "wall": 1797326850.0695775
+    },
+    {
+      "index": 12,
+      "elapsed": 0.25050590200000045,
+      "actor": 1,
+      "barrier": "after_plan",
+      "subject": "facts",
+      "wall": 1797326850.0696998
+    },
+    {
+      "index": 13,
+      "elapsed": 0.2556346670000025,
+      "actor": 1,
+      "barrier": "before_step",
+      "subject": "publish",
+      "wall": 1797326850.0747404
+    },
+    {
+      "index": 14,
+      "elapsed": 0.25724530699999804,
+      "actor": 1,
+      "barrier": "before_intent_commit",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326850.076269
+    },
+    {
+      "index": 15,
+      "elapsed": 0.26181272200000194,
+      "actor": 1,
+      "barrier": "after_intent",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326850.0809824
+    },
+    {
+      "index": 16,
+      "elapsed": 0.2662756189999982,
+      "actor": 1,
+      "barrier": "before_dispatch",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326850.085342
+    },
+    {
+      "index": 17,
+      "elapsed": 0.27094553500000274,
+      "actor": 1,
+      "barrier": "provider_commit",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326850.09006
+    },
+    {
+      "index": 18,
+      "elapsed": 0.40672299599999917,
+      "actor": 2,
+      "barrier": "ready",
+      "subject": "trial",
+      "wall": 1797326850.2258706
+    },
+    {
+      "index": 19,
+      "elapsed": 0.4070023999999961,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.2262602
+    },
+    {
+      "index": 20,
+      "elapsed": 0.4236843979999989,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.2428186
+    },
+    {
+      "index": 21,
+      "elapsed": 0.4399673180000008,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.2591014
+    },
+    {
+      "index": 22,
+      "elapsed": 0.45689312399999693,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.2760103
+    },
+    {
+      "index": 23,
+      "elapsed": 0.47325735599999774,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.2923443
+    },
+    {
+      "index": 24,
+      "elapsed": 0.48929951000000216,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.308473
+    },
+    {
+      "index": 25,
+      "elapsed": 0.5054997410000013,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.3245957
+    },
+    {
+      "index": 26,
+      "elapsed": 0.5218626010000023,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.3409727
+    },
+    {
+      "index": 27,
+      "elapsed": 0.538244597000002,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.3573387
+    },
+    {
+      "index": 28,
+      "elapsed": 0.5544144850000023,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.373573
+    },
+    {
+      "index": 29,
+      "elapsed": 0.5704831540000015,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.3896558
+    },
+    {
+      "index": 30,
+      "elapsed": 0.5868258149999974,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.405948
+    },
+    {
+      "index": 31,
+      "elapsed": 0.6031367779999997,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.4222646
+    },
+    {
+      "index": 32,
+      "elapsed": 0.6193835110000023,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.4385254
+    },
+    {
+      "index": 33,
+      "elapsed": 0.6358761440000009,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.4548552
+    },
+    {
+      "index": 34,
+      "elapsed": 0.6521047219999971,
+      "actor": 2,
+      "barrier": "before_acquire",
+      "subject": "trial",
+      "wall": 1797326850.4712844
+    },
+    {
+      "index": 35,
+      "elapsed": 0.6611585289999979,
+      "actor": 2,
+      "barrier": "after_acquire",
+      "subject": "trial",
+      "wall": 1797326850.4802854
+    },
+    {
+      "index": 36,
+      "elapsed": 0.6685613100000012,
+      "actor": 2,
+      "barrier": "before_step",
+      "subject": "publish",
+      "wall": 1797326850.4876957
+    },
+    {
+      "index": 37,
+      "elapsed": 0.6693535049999966,
+      "actor": 2,
+      "barrier": "after_intent",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326850.4885957
+    }
+  ],
+  "fired": true,
+  "result": "EXPECTED_SAFE_BLOCK",
+  "violations": [],
+  "version": "0.1.0rc1",
+  "exitcode": -9,
+  "at_kill": {
+    "requests": [
+      {
+        "attempt": "01fd1a6f109c423d8e5a06d69c3101a4",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "t": 1797326850.085837
+      }
+    ],
+    "effects": [
+      {
+        "id": 1,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      }
+    ],
+    "calls": [
+      {
+        "name": "trial/plan",
+        "category": "model",
+        "t": 1797326850.0235765
+      },
+      {
+        "name": "trial/docs",
+        "category": "tool",
+        "t": 1797326850.0403092
+      },
+      {
+        "name": "trial/facts",
+        "category": "tool",
+        "t": 1797326850.058534
+      }
+    ]
+  },
+  "evidence": {
+    "requests": [
+      {
+        "attempt": "01fd1a6f109c423d8e5a06d69c3101a4",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "t": 1797326850.085837
+      }
+    ],
+    "effects": [
+      {
+        "id": 1,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      }
+    ],
+    "calls": [
+      {
+        "name": "trial/plan",
+        "category": "model",
+        "t": 1797326850.0235765
+      },
+      {
+        "name": "trial/docs",
+        "category": "tool",
+        "t": 1797326850.0403092
+      },
+      {
+        "name": "trial/facts",
+        "category": "tool",
+        "t": 1797326850.058534
+      }
+    ]
+  },
+  "elapsed": 0.7112338700000009,
+  "recovery": 0.43617826799999904,
+  "receipts": {},
+  "result_digests": {
+    "docs": "c2c0b49e117e347a6229ab456874400d982e547da0a7d08624c36f6933bb9fe0",
+    "facts": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e",
+    "plan": "670d97e170c2d193990cf6829e6de8f23350d9559de6fa114ff1e2467c06a71b"
+  },
+  "status": "blocked",
+  "events": [
+    {
+      "seq": 1,
+      "kind": "Created",
+      "data": {
+        "plan": "5775c87c6e2eb18753432abb8f333e6232f374f8df1d4ef20f712d728a0cf209"
+      },
+      "epoch": 0,
+      "status": "queued",
+      "time": 1797326850.0066617,
+      "v": 1
+    },
+    {
+      "seq": 2,
+      "kind": "Bound",
+      "data": {
+        "target": "d6f109e74ebf3215768fac273806dbcaa522aac95f451306c925b40614e8e94d"
+      },
+      "epoch": 0,
+      "status": "queued",
+      "time": 1797326850.0128348,
+      "v": 1
+    },
+    {
+      "seq": 3,
+      "kind": "Acquired",
+      "data": {
+        "owner": "94b2d95182794e7cb26a2a7fab001425"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0129523,
+      "v": 1
+    },
+    {
+      "seq": 4,
+      "kind": "Attempt",
+      "data": {
+        "attempt": "3ac159b46e5247c984918be03fee920b",
+        "fingerprint": "dee08866d967d0e21f1839235322df859074e4264075c3dd46e14bac27f481dc",
+        "name": "plan"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0193293,
+      "v": 1
+    },
+    {
+      "seq": 5,
+      "kind": "CompletedStep",
+      "data": {
+        "fingerprint": "dee08866d967d0e21f1839235322df859074e4264075c3dd46e14bac27f481dc",
+        "name": "plan",
+        "result": "670d97e170c2d193990cf6829e6de8f23350d9559de6fa114ff1e2467c06a71b"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0294468,
+      "v": 1
+    },
+    {
+      "seq": 6,
+      "kind": "Attempt",
+      "data": {
+        "attempt": "8763a21bbcdd466aa42264f8323be078",
+        "fingerprint": "a47d30298f16a9eba8e56615f8aeaf047756460e476f2245999a321437c379f3",
+        "name": "docs"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0348237,
+      "v": 1
+    },
+    {
+      "seq": 7,
+      "kind": "CompletedStep",
+      "data": {
+        "fingerprint": "a47d30298f16a9eba8e56615f8aeaf047756460e476f2245999a321437c379f3",
+        "name": "docs",
+        "result": "c2c0b49e117e347a6229ab456874400d982e547da0a7d08624c36f6933bb9fe0"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0469222,
+      "v": 1
+    },
+    {
+      "seq": 8,
+      "kind": "Attempt",
+      "data": {
+        "attempt": "3571a7ec045744cc9621e13087935490",
+        "fingerprint": "28acdad03e350ded9c2b986018a846f4df2882aa41227de7c6b4abc91ca0cd7b",
+        "name": "facts"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0540092,
+      "v": 1
+    },
+    {
+      "seq": 9,
+      "kind": "CompletedStep",
+      "data": {
+        "fingerprint": "28acdad03e350ded9c2b986018a846f4df2882aa41227de7c6b4abc91ca0cd7b",
+        "name": "facts",
+        "result": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0653694,
+      "v": 1
+    },
+    {
+      "seq": 10,
+      "kind": "Attempt",
+      "data": {
+        "attempt": "12de05bfd5c6469593de96da4e2e1e03",
+        "fingerprint": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "name": "publish"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0705085,
+      "v": 1
+    },
+    {
+      "seq": 11,
+      "kind": "Intent",
+      "data": {
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "key": null,
+        "name": "publish",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0761209,
+      "v": 1
+    },
+    {
+      "seq": 12,
+      "kind": "Decision",
+      "data": {
+        "action": "send",
+        "contract": {
+          "mode": "unknown",
+          "policy": "1",
+          "ttl": null
+        },
+        "decision": "dfdffd5173124b29b85fec4eba96bf62",
+        "evidence": null,
+        "observed": "prepared",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "reason": "no_prior_application"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.081556,
+      "v": 1
+    },
+    {
+      "seq": 13,
+      "kind": "Dispatch",
+      "data": {
+        "attempt": "01fd1a6f109c423d8e5a06d69c3101a4",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "key": null,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb"
+      },
+      "epoch": 1,
+      "status": "running",
+      "time": 1797326850.0817263,
+      "v": 1
+    },
+    {
+      "seq": 14,
+      "kind": "Acquired",
+      "data": {
+        "owner": "eaacdfb4d03e438fa411d029f3d6201d"
+      },
+      "epoch": 2,
+      "status": "running",
+      "time": 1797326850.4728777,
+      "v": 1
+    },
+    {
+      "seq": 15,
+      "kind": "Attempt",
+      "data": {
+        "attempt": "79506bfb22f540059b23f6dee785830c",
+        "fingerprint": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "name": "publish"
+      },
+      "epoch": 2,
+      "status": "running",
+      "time": 1797326850.482579,
+      "v": 1
+    },
+    {
+      "seq": 16,
+      "kind": "Decision",
+      "data": {
+        "action": "block",
+        "contract": {
+          "mode": "unknown",
+          "policy": "1",
+          "ttl": null
+        },
+        "decision": "d5419fc1af0042dc95ba079145c75469",
+        "evidence": null,
+        "observed": "dispatched",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "reason": "uncertain"
+      },
+      "epoch": 2,
+      "status": "running",
+      "time": 1797326850.4890213,
+      "v": 1
+    },
+    {
+      "seq": 17,
+      "kind": "Unknown",
+      "data": {
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "reason": "uncertain"
+      },
+      "epoch": 2,
+      "status": "blocked",
+      "time": 1797326850.4892368,
+      "v": 1
+    }
+  ],
+  "resumed": null
+}

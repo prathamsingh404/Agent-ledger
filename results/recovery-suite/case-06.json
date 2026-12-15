@@ -1,0 +1,214 @@
+{
+  "scenario": {
+    "name": "Right count, wrong content",
+    "version": 1,
+    "seed": 42,
+    "framework": "checkpoint",
+    "contract": "idempotent",
+    "barrier": "provider_commit",
+    "occurrence": 1,
+    "deadline": 15,
+    "expected_effects": 2,
+    "control": "wrong_body",
+    "transport": "sqlite"
+  },
+  "format": 2,
+  "git_commit": "0b18bf4fbd5393b8f9d40c6048188b65d1c7937c",
+  "trace": [
+    {
+      "index": 0,
+      "elapsed": 0.20581717499999996,
+      "actor": 1,
+      "barrier": "ready",
+      "subject": "trial",
+      "wall": 1797326852.016206
+    },
+    {
+      "index": 1,
+      "elapsed": 0.22323898799999853,
+      "actor": 1,
+      "barrier": "after_plan",
+      "subject": "facts",
+      "wall": 1797326852.033667
+    },
+    {
+      "index": 2,
+      "elapsed": 0.22783190700000233,
+      "actor": 1,
+      "barrier": "provider_commit",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326852.0381382
+    },
+    {
+      "index": 3,
+      "elapsed": 0.3848600059999967,
+      "actor": 2,
+      "barrier": "ready",
+      "subject": "trial",
+      "wall": 1797326852.1953027
+    },
+    {
+      "index": 4,
+      "elapsed": 0.3848981969999983,
+      "actor": 2,
+      "barrier": "after_plan",
+      "subject": "facts",
+      "wall": 1797326852.1954625
+    },
+    {
+      "index": 5,
+      "elapsed": 0.3915011469999996,
+      "actor": 2,
+      "barrier": "provider_commit",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326852.2018235
+    },
+    {
+      "index": 6,
+      "elapsed": 0.39156109900000047,
+      "actor": 2,
+      "barrier": "after_response",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326852.201996
+    },
+    {
+      "index": 7,
+      "elapsed": 0.40061149399999607,
+      "actor": 2,
+      "barrier": "provider_commit",
+      "subject": "0a9a0e523adb210447f9700d6b9b55232e8714e1c15e3ab46e671218ef25d8cd",
+      "wall": 1797326852.2110012
+    },
+    {
+      "index": 8,
+      "elapsed": 0.40067763799999767,
+      "actor": 2,
+      "barrier": "after_response",
+      "subject": "0a9a0e523adb210447f9700d6b9b55232e8714e1c15e3ab46e671218ef25d8cd",
+      "wall": 1797326852.2111301
+    }
+  ],
+  "fired": true,
+  "result": "SAFETY_VIOLATION",
+  "violations": [
+    "WRONG_BODY"
+  ],
+  "version": "0.1.0rc1",
+  "exitcode": -9,
+  "at_kill": {
+    "requests": [
+      {
+        "attempt": "aa5f2944d5554088bd7e2e904f1b2e42",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "t": 1797326852.0341256
+      }
+    ],
+    "effects": [
+      {
+        "id": 1,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      }
+    ],
+    "calls": [
+      {
+        "name": "trial/plan",
+        "category": "model",
+        "t": 1797326852.0165985
+      },
+      {
+        "name": "trial/docs",
+        "category": "tool",
+        "t": 1797326852.0208993
+      },
+      {
+        "name": "trial/facts",
+        "category": "tool",
+        "t": 1797326852.0254242
+      }
+    ]
+  },
+  "evidence": {
+    "requests": [
+      {
+        "attempt": "aa5f2944d5554088bd7e2e904f1b2e42",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "t": 1797326852.0341256
+      },
+      {
+        "attempt": "c68dc0dfcbe64622964cae7e09ccd690",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "t": 1797326852.1959488
+      },
+      {
+        "attempt": "e48e254ec4e04f39bbb003ebc4173a51",
+        "op": "0a9a0e523adb210447f9700d6b9b55232e8714e1c15e3ab46e671218ef25d8cd",
+        "fp": "1508234ea05a74aa76acf66e60c3dee26a17ce8c57d0879ead838614bdf58191",
+        "k": "0a9a0e523adb210447f9700d6b9b55232e8714e1c15e3ab46e671218ef25d8cd",
+        "t": 1797326852.2068088
+      }
+    ],
+    "effects": [
+      {
+        "id": 1,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89",
+        "k": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      },
+      {
+        "id": 2,
+        "op": "0a9a0e523adb210447f9700d6b9b55232e8714e1c15e3ab46e671218ef25d8cd",
+        "fp": "1508234ea05a74aa76acf66e60c3dee26a17ce8c57d0879ead838614bdf58191",
+        "k": "0a9a0e523adb210447f9700d6b9b55232e8714e1c15e3ab46e671218ef25d8cd",
+        "body_digest": "291d3131416f7f371542fc5483d5e1a480f4dc00493a6ab7f78d47be07b4a601"
+      }
+    ],
+    "calls": [
+      {
+        "name": "trial/plan",
+        "category": "model",
+        "t": 1797326852.0165985
+      },
+      {
+        "name": "trial/docs",
+        "category": "tool",
+        "t": 1797326852.0208993
+      },
+      {
+        "name": "trial/facts",
+        "category": "tool",
+        "t": 1797326852.0254242
+      }
+    ]
+  },
+  "elapsed": 0.43877223799999854,
+  "recovery": 0.20739681199999893,
+  "receipts": {
+    "publish": {
+      "receipt": 1,
+      "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "fp": "c851e17d0ab4808f71db35bab01e9e17a402fc84baeef99a37d6e39b1d5b5f89"
+    },
+    "archive": {
+      "receipt": 2,
+      "op": "0a9a0e523adb210447f9700d6b9b55232e8714e1c15e3ab46e671218ef25d8cd",
+      "fp": "1508234ea05a74aa76acf66e60c3dee26a17ce8c57d0879ead838614bdf58191"
+    }
+  },
+  "result_digests": {
+    "publish": "5a8e12495563178302373f082306c0f57f34ce89ae02609e8f85ab82f81f2e32",
+    "archive": "86367969b2d5b4e4f6d3447394730990b1ca43550524e9711221fd34a34f960f"
+  },
+  "status": "completed",
+  "events": [],
+  "resumed": null
+}

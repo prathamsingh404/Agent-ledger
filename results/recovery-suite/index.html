@@ -1,0 +1,311 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLedger | Recovery evidence</title><style>
+:root{font-family:system-ui,sans-serif;color:#162e36;background:#f5f6f4}
+*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:auto;padding:40px 20px}
+header{background:#113638;color:white;padding:32px;border-radius:12px}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-1.6px;line-height:1.1;margin:.45em 0}
+p{max-width:70ch;line-height:1.55}small{letter-spacing:1px;font-weight:700}
+header small{color:#9fdfc0}details{background:white;border:1px solid #d0dad6;border-radius:10px;margin:12px 0}
+summary{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:20px}
+summary:before{content:"+";font:22px monospace}details[open] summary:before{content:"−"}
+summary b{flex:1 1 240px}em{font-style:normal;font-size:13px;border-radius:5px;padding:5px 9px;background:#e9eef1}
+.PASS{background:#dbf5e8;color:#115f41}.SAFETY_VIOLATION{background:#fee3d9;color:#982a0a}.EXPECTED_SAFE_BLOCK{background:#fff0ce;color:#804c00}
+section{padding:0 22px 12px}ol{line-height:1.7;font:14px/1.8 monospace;overflow-wrap:anywhere}a{color:#15625a}li.kill{color:#a23211;font-weight:bold}
+footer{color:#55656c;overflow-wrap:anywhere}summary:hover{background:#ecf3ee}
+</style><main>
+<header><small>AGENTLEDGER &nbsp; / &nbsp; FAILURELAB</small>
+<h1>What survived the crash?</h1>
+<p><strong>11 of 11 checks matched the prediction.</strong> Some cases deliberately break the application. A detected violation is the expected result for those controls.</p></header>
+<p>Open a row to follow both workers. A request asks the publisher to write. A write is a row the publisher actually saved.</p>
+<details><summary><b>01 &nbsp; Keyed retry</b>
+        <span>2 requests · 1 write</span>
+        <em class="PASS">PASS</em></summary><section>
+        <strong>Matched · expected PASS</strong>
+        <p>Checks &nbsp; None detected<br>Receipts returned &nbsp; 1</p><ol>
+<li>   295.3 ms &nbsp; worker 1 · ready</li>
+<li>   295.6 ms &nbsp; worker 1 · before acquire</li>
+<li>   302.0 ms &nbsp; worker 1 · after acquire</li>
+<li>   310.2 ms &nbsp; worker 1 · before step</li>
+<li>   319.1 ms &nbsp; worker 1 · before commit</li>
+<li>   325.9 ms &nbsp; worker 1 · after commit</li>
+<li>   332.2 ms &nbsp; worker 1 · before step</li>
+<li>   338.2 ms &nbsp; worker 1 · before commit</li>
+<li>   342.5 ms &nbsp; worker 1 · after commit</li>
+<li>   347.2 ms &nbsp; worker 1 · before step</li>
+<li>   353.5 ms &nbsp; worker 1 · before commit</li>
+<li>   358.6 ms &nbsp; worker 1 · after commit</li>
+<li>   358.7 ms &nbsp; worker 1 · after plan</li>
+<li>   364.7 ms &nbsp; worker 1 · before step</li>
+<li>   367.5 ms &nbsp; worker 1 · before intent commit</li>
+<li>   373.1 ms &nbsp; worker 1 · after intent</li>
+<li>   382.2 ms &nbsp; worker 1 · before dispatch</li>
+<li>   387.6 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>   554.1 ms &nbsp; worker 2 · ready</li>
+<li>   554.8 ms &nbsp; worker 2 · before acquire</li>
+<li>   571.9 ms &nbsp; worker 2 · before acquire</li>
+<li>   588.4 ms &nbsp; worker 2 · before acquire</li>
+<li>   605.2 ms &nbsp; worker 2 · before acquire</li>
+<li>   621.6 ms &nbsp; worker 2 · before acquire</li>
+<li>   638.2 ms &nbsp; worker 2 · before acquire</li>
+<li>   654.8 ms &nbsp; worker 2 · before acquire</li>
+<li>   671.3 ms &nbsp; worker 2 · before acquire</li>
+<li>   687.9 ms &nbsp; worker 2 · before acquire</li>
+<li>   704.4 ms &nbsp; worker 2 · before acquire</li>
+<li>   720.7 ms &nbsp; worker 2 · before acquire</li>
+<li>   737.2 ms &nbsp; worker 2 · before acquire</li>
+<li>   753.6 ms &nbsp; worker 2 · before acquire</li>
+<li>   761.2 ms &nbsp; worker 2 · after acquire</li>
+<li>   771.1 ms &nbsp; worker 2 · before step</li>
+<li>   772.7 ms &nbsp; worker 2 · after intent</li>
+<li>   781.9 ms &nbsp; worker 2 · before dispatch</li>
+<li>   788.2 ms &nbsp; worker 2 · provider commit</li>
+<li>   788.3 ms &nbsp; worker 2 · after response</li>
+<li>   789.4 ms &nbsp; worker 2 · before commit</li>
+<li>   797.8 ms &nbsp; worker 2 · after commit</li>
+</ol><p><a href="case-01.json">Open raw trace</a></p></section></details>
+<details><summary><b>02 &nbsp; Receipt over HTTP</b>
+        <span>1 request · 1 write</span>
+        <em class="PASS">PASS</em></summary><section>
+        <strong>Matched · expected PASS</strong>
+        <p>Checks &nbsp; None detected<br>Receipts returned &nbsp; 1</p><ol>
+<li>   247.9 ms &nbsp; worker 1 · ready</li>
+<li>   248.5 ms &nbsp; worker 1 · before acquire</li>
+<li>   254.5 ms &nbsp; worker 1 · after acquire</li>
+<li>   263.2 ms &nbsp; worker 1 · before step</li>
+<li>   269.0 ms &nbsp; worker 1 · before commit</li>
+<li>   273.1 ms &nbsp; worker 1 · after commit</li>
+<li>   278.3 ms &nbsp; worker 1 · before step</li>
+<li>   284.0 ms &nbsp; worker 1 · before commit</li>
+<li>   288.4 ms &nbsp; worker 1 · after commit</li>
+<li>   295.1 ms &nbsp; worker 1 · before step</li>
+<li>   300.4 ms &nbsp; worker 1 · before commit</li>
+<li>   305.1 ms &nbsp; worker 1 · after commit</li>
+<li>   305.2 ms &nbsp; worker 1 · after plan</li>
+<li>   311.3 ms &nbsp; worker 1 · before step</li>
+<li>   313.1 ms &nbsp; worker 1 · before intent commit</li>
+<li>   319.3 ms &nbsp; worker 1 · after intent</li>
+<li>   326.8 ms &nbsp; worker 1 · before dispatch</li>
+<li>   377.1 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>   539.8 ms &nbsp; worker 2 · ready</li>
+<li>   540.7 ms &nbsp; worker 2 · before acquire</li>
+<li>   558.2 ms &nbsp; worker 2 · before acquire</li>
+<li>   575.0 ms &nbsp; worker 2 · before acquire</li>
+<li>   591.4 ms &nbsp; worker 2 · before acquire</li>
+<li>   607.9 ms &nbsp; worker 2 · before acquire</li>
+<li>   625.2 ms &nbsp; worker 2 · before acquire</li>
+<li>   641.4 ms &nbsp; worker 2 · before acquire</li>
+<li>   657.8 ms &nbsp; worker 2 · before acquire</li>
+<li>   673.8 ms &nbsp; worker 2 · before acquire</li>
+<li>   689.9 ms &nbsp; worker 2 · before acquire</li>
+<li>   706.1 ms &nbsp; worker 2 · before acquire</li>
+<li>   713.7 ms &nbsp; worker 2 · after acquire</li>
+<li>   720.5 ms &nbsp; worker 2 · before step</li>
+<li>   721.7 ms &nbsp; worker 2 · after intent</li>
+<li>   727.2 ms &nbsp; worker 2 · before dispatch</li>
+<li>   729.5 ms &nbsp; worker 2 · after response</li>
+<li>   730.4 ms &nbsp; worker 2 · before commit</li>
+<li>   734.6 ms &nbsp; worker 2 · after commit</li>
+</ol><p><a href="case-02.json">Open raw trace</a></p></section></details>
+<details><summary><b>03 &nbsp; No safe retry</b>
+        <span>1 request · 1 write</span>
+        <em class="EXPECTED_SAFE_BLOCK">EXPECTED SAFE BLOCK</em></summary><section>
+        <strong>Matched · expected EXPECTED_SAFE_BLOCK</strong>
+        <p>Checks &nbsp; None detected<br>Receipts returned &nbsp; 0</p><ol>
+<li>   192.4 ms &nbsp; worker 1 · ready</li>
+<li>   192.8 ms &nbsp; worker 1 · before acquire</li>
+<li>   198.4 ms &nbsp; worker 1 · after acquire</li>
+<li>   204.1 ms &nbsp; worker 1 · before step</li>
+<li>   210.4 ms &nbsp; worker 1 · before commit</li>
+<li>   214.8 ms &nbsp; worker 1 · after commit</li>
+<li>   220.9 ms &nbsp; worker 1 · before step</li>
+<li>   228.0 ms &nbsp; worker 1 · before commit</li>
+<li>   234.2 ms &nbsp; worker 1 · after commit</li>
+<li>   239.1 ms &nbsp; worker 1 · before step</li>
+<li>   246.3 ms &nbsp; worker 1 · before commit</li>
+<li>   250.4 ms &nbsp; worker 1 · after commit</li>
+<li>   250.5 ms &nbsp; worker 1 · after plan</li>
+<li>   255.6 ms &nbsp; worker 1 · before step</li>
+<li>   257.2 ms &nbsp; worker 1 · before intent commit</li>
+<li>   261.8 ms &nbsp; worker 1 · after intent</li>
+<li>   266.3 ms &nbsp; worker 1 · before dispatch</li>
+<li>   270.9 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>   406.7 ms &nbsp; worker 2 · ready</li>
+<li>   407.0 ms &nbsp; worker 2 · before acquire</li>
+<li>   423.7 ms &nbsp; worker 2 · before acquire</li>
+<li>   440.0 ms &nbsp; worker 2 · before acquire</li>
+<li>   456.9 ms &nbsp; worker 2 · before acquire</li>
+<li>   473.3 ms &nbsp; worker 2 · before acquire</li>
+<li>   489.3 ms &nbsp; worker 2 · before acquire</li>
+<li>   505.5 ms &nbsp; worker 2 · before acquire</li>
+<li>   521.9 ms &nbsp; worker 2 · before acquire</li>
+<li>   538.2 ms &nbsp; worker 2 · before acquire</li>
+<li>   554.4 ms &nbsp; worker 2 · before acquire</li>
+<li>   570.5 ms &nbsp; worker 2 · before acquire</li>
+<li>   586.8 ms &nbsp; worker 2 · before acquire</li>
+<li>   603.1 ms &nbsp; worker 2 · before acquire</li>
+<li>   619.4 ms &nbsp; worker 2 · before acquire</li>
+<li>   635.9 ms &nbsp; worker 2 · before acquire</li>
+<li>   652.1 ms &nbsp; worker 2 · before acquire</li>
+<li>   661.2 ms &nbsp; worker 2 · after acquire</li>
+<li>   668.6 ms &nbsp; worker 2 · before step</li>
+<li>   669.4 ms &nbsp; worker 2 · after intent</li>
+</ol><p><a href="case-03.json">Open raw trace</a></p></section></details>
+<details><summary><b>04 &nbsp; Second write</b>
+        <span>3 requests · 2 writes</span>
+        <em class="PASS">PASS</em></summary><section>
+        <strong>Matched · expected PASS</strong>
+        <p>Checks &nbsp; None detected<br>Receipts returned &nbsp; 2</p><ol>
+<li>   236.4 ms &nbsp; worker 1 · ready</li>
+<li>   236.9 ms &nbsp; worker 1 · before acquire</li>
+<li>   242.8 ms &nbsp; worker 1 · after acquire</li>
+<li>   249.7 ms &nbsp; worker 1 · before step</li>
+<li>   254.6 ms &nbsp; worker 1 · before commit</li>
+<li>   259.3 ms &nbsp; worker 1 · after commit</li>
+<li>   265.1 ms &nbsp; worker 1 · before step</li>
+<li>   270.0 ms &nbsp; worker 1 · before commit</li>
+<li>   275.0 ms &nbsp; worker 1 · after commit</li>
+<li>   281.5 ms &nbsp; worker 1 · before step</li>
+<li>   288.5 ms &nbsp; worker 1 · before commit</li>
+<li>   293.3 ms &nbsp; worker 1 · after commit</li>
+<li>   293.4 ms &nbsp; worker 1 · after plan</li>
+<li>   299.1 ms &nbsp; worker 1 · before step</li>
+<li>   300.5 ms &nbsp; worker 1 · before intent commit</li>
+<li>   305.2 ms &nbsp; worker 1 · after intent</li>
+<li>   311.6 ms &nbsp; worker 1 · before dispatch</li>
+<li>   316.3 ms &nbsp; worker 1 · provider commit</li>
+<li>   316.4 ms &nbsp; worker 1 · after response</li>
+<li>   317.3 ms &nbsp; worker 1 · before commit</li>
+<li>   323.2 ms &nbsp; worker 1 · after commit</li>
+<li>   332.3 ms &nbsp; worker 1 · before step</li>
+<li>   333.5 ms &nbsp; worker 1 · before intent commit</li>
+<li>   340.4 ms &nbsp; worker 1 · after intent</li>
+<li>   345.9 ms &nbsp; worker 1 · before dispatch</li>
+<li>   352.4 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>   501.5 ms &nbsp; worker 2 · ready</li>
+<li>   501.8 ms &nbsp; worker 2 · before acquire</li>
+<li>   518.5 ms &nbsp; worker 2 · before acquire</li>
+<li>   535.6 ms &nbsp; worker 2 · before acquire</li>
+<li>   552.4 ms &nbsp; worker 2 · before acquire</li>
+<li>   568.5 ms &nbsp; worker 2 · before acquire</li>
+<li>   585.2 ms &nbsp; worker 2 · before acquire</li>
+<li>   601.6 ms &nbsp; worker 2 · before acquire</li>
+<li>   618.2 ms &nbsp; worker 2 · before acquire</li>
+<li>   634.7 ms &nbsp; worker 2 · before acquire</li>
+<li>   650.8 ms &nbsp; worker 2 · before acquire</li>
+<li>   666.7 ms &nbsp; worker 2 · before acquire</li>
+<li>   683.6 ms &nbsp; worker 2 · before acquire</li>
+<li>   699.6 ms &nbsp; worker 2 · before acquire</li>
+<li>   706.9 ms &nbsp; worker 2 · after acquire</li>
+<li>   715.0 ms &nbsp; worker 2 · before step</li>
+<li>   715.8 ms &nbsp; worker 2 · after intent</li>
+<li>   721.4 ms &nbsp; worker 2 · before dispatch</li>
+<li>   731.2 ms &nbsp; worker 2 · provider commit</li>
+<li>   731.3 ms &nbsp; worker 2 · after response</li>
+<li>   732.3 ms &nbsp; worker 2 · before commit</li>
+<li>   742.2 ms &nbsp; worker 2 · after commit</li>
+</ol><p><a href="case-04.json">Open raw trace</a></p></section></details>
+<details><summary><b>05 &nbsp; Blind checkpoint</b>
+        <span>2 requests · 2 writes</span>
+        <em class="SAFETY_VIOLATION">SAFETY VIOLATION</em></summary><section>
+        <strong>Matched · expected SAFETY_VIOLATION</strong>
+        <p>Checks &nbsp; I6 - Extra or missing publication<br>Receipts returned &nbsp; 1</p><ol>
+<li>   204.4 ms &nbsp; worker 1 · ready</li>
+<li>   227.9 ms &nbsp; worker 1 · after plan</li>
+<li>   234.2 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>   387.7 ms &nbsp; worker 2 · ready</li>
+<li>   387.7 ms &nbsp; worker 2 · after plan</li>
+<li>   394.0 ms &nbsp; worker 2 · provider commit</li>
+<li>   394.0 ms &nbsp; worker 2 · after response</li>
+</ol><p><a href="case-05.json">Open raw trace</a></p></section></details>
+<details><summary><b>06 &nbsp; Right count, wrong content</b>
+        <span>3 requests · 2 writes</span>
+        <em class="SAFETY_VIOLATION">SAFETY VIOLATION</em></summary><section>
+        <strong>Matched · expected SAFETY_VIOLATION</strong>
+        <p>Checks &nbsp; WRONG_BODY - Saved content differs from the requested text<br>Receipts returned &nbsp; 2</p><ol>
+<li>   205.8 ms &nbsp; worker 1 · ready</li>
+<li>   223.2 ms &nbsp; worker 1 · after plan</li>
+<li>   227.8 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>   384.9 ms &nbsp; worker 2 · ready</li>
+<li>   384.9 ms &nbsp; worker 2 · after plan</li>
+<li>   391.5 ms &nbsp; worker 2 · provider commit</li>
+<li>   391.6 ms &nbsp; worker 2 · after response</li>
+<li>   400.6 ms &nbsp; worker 2 · provider commit</li>
+<li>   400.7 ms &nbsp; worker 2 · after response</li>
+</ol><p><a href="case-06.json">Open raw trace</a></p></section></details>
+<details><summary><b>07 &nbsp; Receipt without a write</b>
+        <span>2 requests · 1 write</span>
+        <em class="SAFETY_VIOLATION">SAFETY VIOLATION</em></summary><section>
+        <strong>Matched · expected SAFETY_VIOLATION</strong>
+        <p>Checks &nbsp; I6 - Extra or missing publication / INVALID_RECEIPT - The receipt has no matching publication / MISSING_WRITE - An expected publication is missing<br>Receipts returned &nbsp; 2</p><ol>
+<li>   174.9 ms &nbsp; worker 1 · ready</li>
+<li>   194.2 ms &nbsp; worker 1 · after plan</li>
+<li>   201.7 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>   349.6 ms &nbsp; worker 2 · ready</li>
+<li>   349.7 ms &nbsp; worker 2 · after plan</li>
+<li>   354.5 ms &nbsp; worker 2 · provider commit</li>
+<li>   354.6 ms &nbsp; worker 2 · after response</li>
+</ol><p><a href="case-07.json">Open raw trace</a></p></section></details>
+<details><summary><b>08 &nbsp; LangGraph with key</b>
+        <span>2 requests · 1 write</span>
+        <em class="PASS">PASS</em></summary><section>
+        <strong>Matched · expected PASS</strong>
+        <p>Checks &nbsp; None detected<br>Receipts returned &nbsp; 1</p><ol>
+<li>  4587.9 ms &nbsp; worker 1 · ready</li>
+<li>  4638.1 ms &nbsp; worker 1 · after plan</li>
+<li>  4644.2 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>  6322.4 ms &nbsp; worker 2 · ready</li>
+<li>  6327.0 ms &nbsp; worker 2 · after plan</li>
+<li>  6336.5 ms &nbsp; worker 2 · provider commit</li>
+<li>  6336.6 ms &nbsp; worker 2 · after response</li>
+</ol><p><a href="case-08.json">Open raw trace</a></p></section></details>
+<details><summary><b>09 &nbsp; LangGraph blind</b>
+        <span>2 requests · 2 writes</span>
+        <em class="SAFETY_VIOLATION">SAFETY VIOLATION</em></summary><section>
+        <strong>Matched · expected SAFETY_VIOLATION</strong>
+        <p>Checks &nbsp; I6 - Extra or missing publication<br>Receipts returned &nbsp; 1</p><ol>
+<li>  1755.5 ms &nbsp; worker 1 · ready</li>
+<li>  1799.8 ms &nbsp; worker 1 · after plan</li>
+<li>  1806.9 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>  3500.8 ms &nbsp; worker 2 · ready</li>
+<li>  3504.3 ms &nbsp; worker 2 · after plan</li>
+<li>  3511.6 ms &nbsp; worker 2 · provider commit</li>
+<li>  3511.7 ms &nbsp; worker 2 · after response</li>
+</ol><p><a href="case-09.json">Open raw trace</a></p></section></details>
+<details><summary><b>10 &nbsp; DBOS with key</b>
+        <span>2 requests · 1 write</span>
+        <em class="PASS">PASS</em></summary><section>
+        <strong>Matched · expected PASS</strong>
+        <p>Checks &nbsp; None detected<br>Receipts returned &nbsp; 1</p><ol>
+<li>  3082.4 ms &nbsp; worker 1 · ready</li>
+<li>  3132.4 ms &nbsp; worker 1 · after plan</li>
+<li>  3137.9 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>  4210.0 ms &nbsp; worker 2 · ready</li>
+<li>  5253.8 ms &nbsp; worker 2 · after plan</li>
+<li>  5260.4 ms &nbsp; worker 2 · provider commit</li>
+<li>  5260.5 ms &nbsp; worker 2 · after response</li>
+</ol><p><a href="case-10.json">Open raw trace</a></p></section></details>
+<details><summary><b>11 &nbsp; DBOS blind</b>
+        <span>2 requests · 2 writes</span>
+        <em class="SAFETY_VIOLATION">SAFETY VIOLATION</em></summary><section>
+        <strong>Matched · expected SAFETY_VIOLATION</strong>
+        <p>Checks &nbsp; I6 - Extra or missing publication<br>Receipts returned &nbsp; 1</p><ol>
+<li>  1223.9 ms &nbsp; worker 1 · ready</li>
+<li>  1289.2 ms &nbsp; worker 1 · after plan</li>
+<li>  1295.4 ms &nbsp; worker 1 · provider commit</li>
+<li class="kill">Worker 1 killed · replacement started</li>
+<li>  2310.2 ms &nbsp; worker 2 · ready</li>
+<li>  3353.5 ms &nbsp; worker 2 · after plan</li>
+<li>  3360.7 ms &nbsp; worker 2 · provider commit</li>
+<li>  3360.8 ms &nbsp; worker 2 · after response</li>
+</ol><p><a href="case-11.json">Open raw trace</a></p></section></details>
+<footer>Python 3.12.3 · SQLite 3.45.1 · 0b18bf4fbd5393b8f9d40c6048188b65d1c7937c</footer></main></html>

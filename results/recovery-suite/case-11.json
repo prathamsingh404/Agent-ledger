@@ -1,0 +1,185 @@
+{
+  "scenario": {
+    "name": "DBOS blind",
+    "version": 1,
+    "seed": 42,
+    "framework": "dbos",
+    "contract": "blind",
+    "barrier": "provider_commit",
+    "occurrence": 1,
+    "deadline": 60,
+    "expected_effects": 1,
+    "control": "normal",
+    "transport": "sqlite"
+  },
+  "format": 2,
+  "git_commit": "0b18bf4fbd5393b8f9d40c6048188b65d1c7937c",
+  "trace": [
+    {
+      "index": 0,
+      "elapsed": 1.2239478360000078,
+      "actor": 1,
+      "barrier": "ready",
+      "subject": "trial",
+      "wall": 1797326872.1639957
+    },
+    {
+      "index": 1,
+      "elapsed": 1.2892135259999975,
+      "actor": 1,
+      "barrier": "after_plan",
+      "subject": "facts",
+      "wall": 1797326872.2297628
+    },
+    {
+      "index": 2,
+      "elapsed": 1.2954197490000041,
+      "actor": 1,
+      "barrier": "provider_commit",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326872.2359672
+    },
+    {
+      "index": 3,
+      "elapsed": 2.3101828580000046,
+      "actor": 2,
+      "barrier": "ready",
+      "subject": "trial",
+      "wall": 1797326873.2507448
+    },
+    {
+      "index": 4,
+      "elapsed": 3.3534751159999985,
+      "actor": 2,
+      "barrier": "after_plan",
+      "subject": "facts",
+      "wall": 1797326874.2940469
+    },
+    {
+      "index": 5,
+      "elapsed": 3.3606760920000056,
+      "actor": 2,
+      "barrier": "provider_commit",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326874.3012176
+    },
+    {
+      "index": 6,
+      "elapsed": 3.360762391999998,
+      "actor": 2,
+      "barrier": "after_response",
+      "subject": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "wall": 1797326874.301429
+    }
+  ],
+  "fired": true,
+  "result": "SAFETY_VIOLATION",
+  "violations": [
+    "I6"
+  ],
+  "version": "2.31.1",
+  "exitcode": -9,
+  "at_kill": {
+    "requests": [
+      {
+        "attempt": "d4131b2c615248e893a38c8ae1960238",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "t": 1797326872.2306852
+      }
+    ],
+    "effects": [
+      {
+        "id": 1,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      }
+    ],
+    "calls": [
+      {
+        "name": "trial/plan",
+        "category": "model",
+        "t": 1797326872.2016947
+      },
+      {
+        "name": "trial/docs",
+        "category": "tool",
+        "t": 1797326872.208127
+      },
+      {
+        "name": "trial/facts",
+        "category": "tool",
+        "t": 1797326872.2127872
+      }
+    ]
+  },
+  "evidence": {
+    "requests": [
+      {
+        "attempt": "d4131b2c615248e893a38c8ae1960238",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "t": 1797326872.2306852
+      },
+      {
+        "attempt": "4727fadafc054d1a934b736cc7cbae7e",
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "t": 1797326874.2949226
+      }
+    ],
+    "effects": [
+      {
+        "id": 1,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      },
+      {
+        "id": 2,
+        "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+        "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e",
+        "k": null,
+        "body_digest": "d52b95aabcd3e8b6db05021b01a7203a9c508c88b9e4bc8f74b6c0c1f9ce369e"
+      }
+    ],
+    "calls": [
+      {
+        "name": "trial/plan",
+        "category": "model",
+        "t": 1797326872.2016947
+      },
+      {
+        "name": "trial/docs",
+        "category": "tool",
+        "t": 1797326872.208127
+      },
+      {
+        "name": "trial/facts",
+        "category": "tool",
+        "t": 1797326872.2127872
+      }
+    ]
+  },
+  "elapsed": 5.570611788999997,
+  "recovery": 4.260478477000007,
+  "receipts": {
+    "publish": {
+      "receipt": 2,
+      "op": "d124d7d93421be16e280e18699dea4a7ca2691852c840958a1e1d9aee08be8cb",
+      "fp": "9d112ca24cceb9d6fa1b7110e2634959a343e343094ad114d74b2b15ae1a515e"
+    }
+  },
+  "result_digests": {
+    "publish": "d62e3591ed21a8fe10ea3ef344bc694845536889e2071a2935a10a211a8cf159"
+  },
+  "status": "completed",
+  "events": [],
+  "resumed": true
+}
