@@ -149,7 +149,9 @@ def invoke(e, r, epoch, s, arg):
     try:
         if s["kind"] == "model":
             m = e.model or Mock(e.provider)
-            value = m.generate(n, arg)
+            value = m.generate(f"{r}/{n}" if isinstance(m, Mock) else n, arg)
+            if not isinstance(value, dict):
+                raise ValueError("invalid model response")
             if (
                 type(value.get("content")) is not str
                 or type(value.get("tools")) is not list
@@ -158,11 +160,11 @@ def invoke(e, r, epoch, s, arg):
         else:
             tool = e.tools[s["tool"], s.get("version", "1")]
             if e.provider is not None and hasattr(e.provider, "count"):
-                e.provider.count(n, "tool")
+                e.provider.count(f"{r}/{n}", "tool")
             value = tool.invoke(arg)
         canonical(value)
         return True, value
-    except (TimeoutError, ConnectionError, ValueError, KeyError, TypeError) as ex:
+    except (TimeoutError, ConnectionError, ValueError, LookupError, TypeError) as ex:
         with e.db.tx() as c:
             e.owned(c, r, epoch)
             emit(

@@ -153,9 +153,14 @@ class Engine:
             bindings = [x["data"]["target"] for x in events if x["kind"] == "Bound"]
             if bindings and digest(target(self.provider)) != bindings[0]:
                 raise Divergence("destination changed")
-            if not bindings and any(
-                step["kind"] == "publish" for step in json.loads(a["plan"])["steps"]
-            ):
+            program = json.loads(a["plan"])["steps"]
+            if any(
+                step["kind"] == "parallel"
+                or (step["kind"] == "model" and self.model is None)
+                for step in program
+            ) and not hasattr(self.provider, "count"):
+                raise ValueError("scripted models need a call counter")
+            if not bindings and any(step["kind"] == "publish" for step in program):
                 if self.provider is None:
                     raise ValueError("provider required")
                 emit(c, r, "Bound", target=digest(target(self.provider)))

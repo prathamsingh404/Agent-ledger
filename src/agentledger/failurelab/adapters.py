@@ -31,11 +31,11 @@ def publish(s, d, arg, hook):
 
 
 def prepare(d):
-    out = Mock(d).generate("plan", REQUEST)
+    out = Mock(d).generate("trial/plan", REQUEST)
     tools = registry()
-    d.count("docs", "tool")
+    d.count("trial/docs", "tool")
     docs = tools["retrieve", "1"].invoke(out)
-    d.count("facts", "tool")
+    d.count("trial/facts", "tool")
     return tools["extract", "1"].invoke(docs)
 
 

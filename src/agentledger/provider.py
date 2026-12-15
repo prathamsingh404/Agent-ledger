@@ -2,28 +2,47 @@
 
 import sqlite3
 import time
+import uuid
 from contextlib import closing
 
 from .effects import Rejected
 from .identity import canonical
 
 
+class DestinationChanged(RuntimeError):
+    """The configured destination lost or replaced its durable identity."""
+
+
 class Destination:
     def __init__(self, path, hook=lambda *a: None, *, fault="", visibility=0, delay=0):
         from pathlib import Path
 
-        self.identity = "sqlite:" + str(Path(path).resolve())
-        self.path = path
+        self.path = Path(path).resolve()
         self.hook = hook
         self.fault = fault
         self.visibility = visibility
         self.delay = delay
-        with closing(sqlite3.connect(path)) as c:
+        with closing(sqlite3.connect(self.path)) as c, c:
             c.executescript("""
             create table if not exists requests(attempt text,op text,fp text,k text,t real);
             create table if not exists publications(id integer primary key,op text,fp text,k text,body text,visible real,expires real);
             create table if not exists calls(name text,category text,t real);
+            create table if not exists generation(singleton integer primary key check(singleton=1), token text not null);
             """)
+            c.execute(
+                "insert or ignore into generation values(1,?)", (uuid.uuid4().hex,)
+            )
+            self.generation = c.execute("select token from generation").fetchone()[0]
+        self.identity = f"sqlite:{self.path}:{self.generation}"
+
+    def check_generation(self, c):
+        if (
+            c.execute(
+                "select 1 from generation where token=?", (self.generation,)
+            ).fetchone()
+            is None
+        ):
+            raise DestinationChanged("provider generation changed")
 
     def count(self, name, category):
         with closing(sqlite3.connect(self.path)) as c, c:
@@ -37,6 +56,7 @@ class Destination:
         error = None
         with closing(sqlite3.connect(self.path)) as c, c:
             c.execute("begin immediate")
+            self.check_generation(c)
             t = time.time()
             c.execute(
                 "insert into requests values(?,?,?,?,?)", (attempt, op, fp, key, t)
@@ -79,6 +99,8 @@ class Destination:
 
     def lookup(self, op, fp):
         with closing(sqlite3.connect(self.path)) as c:
+            c.execute("begin")
+            self.check_generation(c)
             rows = c.execute(
                 "select id,fp from publications where op=? and visible<=?",
                 (op, time.time()),
@@ -91,6 +113,7 @@ class Destination:
         with closing(sqlite3.connect(self.path)) as c:
             c.row_factory = sqlite3.Row
             c.execute("begin")
+            self.check_generation(c)
             return {
                 table: [dict(x) for x in c.execute(sql)]
                 for table, sql in {

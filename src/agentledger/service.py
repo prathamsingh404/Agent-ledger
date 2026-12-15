@@ -24,7 +24,12 @@ def server(path, port=0, fault="", visibility=0, delay=0, host="127.0.0.1"):
                 if not 0 < size <= 1048576:
                     raise ValueError()
                 data = json.loads(self.rfile.read(size))
-                if self.path == "/lookup":
+                if self.path == "/identity":
+                    value = {"generation": d.generation}
+                elif self.headers.get("X-Generation") != d.generation:
+                    self.send_error(412)
+                    return
+                elif self.path == "/lookup":
                     value = d.lookup(**data)
                 elif self.path == "/send":
                     value = d.send(**data)
@@ -51,12 +56,18 @@ def server(path, port=0, fault="", visibility=0, delay=0, host="127.0.0.1"):
 class HTTP:
     def __init__(self, port):
         self.port = port
-        self.identity = f"loopback:{port}"
+        self.generation = self.request("/identity", {})["generation"]
+        self.identity = f"loopback:{port}:{self.generation}"
 
     def request(self, path, body):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
         try:
-            conn.request("POST", path, canonical(body).encode())
+            conn.request(
+                "POST",
+                path,
+                canonical(body).encode(),
+                {"X-Generation": getattr(self, "generation", "")},
+            )
             res = conn.getresponse()
             if res.status == 409:
                 raise Rejected()
