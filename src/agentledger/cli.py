@@ -66,7 +66,8 @@ def parser():
     sub.add_parser("backup").add_argument("path")
     f = sub.add_parser("fault")
     f.add_argument(
-        "action", choices=["run", "replay", "simulate", "minimize", "capabilities"]
+        "action",
+        choices=["run", "replay", "audit", "simulate", "minimize", "capabilities"],
     )
     f.add_argument("path", nargs="?")
     f.add_argument("--output")
@@ -128,6 +129,10 @@ def fault(a):
         return {"faults": minimize(a.seed, a.mode, a.faults.split(","))}
     if not a.path:
         raise ValueError("supply path")
+    if a.action == "audit":
+        from .failurelab.audit import audit
+
+        return audit(json.loads(Path(a.path).read_text(encoding="utf8")))
     data = (
         trial(Scenario(**json.loads(Path(a.path).read_text(encoding="utf8"))))
         if a.action == "run"
@@ -205,6 +210,7 @@ def main():
         if isinstance(result, dict) and (
             "result" in result
             and result["result"] not in ("PASS", "EXPECTED_SAFE_BLOCK")
+            or result.get("consistent") is False
             or result.get("same_class") is False
             or result.get("status") == "failed"
             or result.get("confirmed") is False

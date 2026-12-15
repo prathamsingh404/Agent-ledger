@@ -1,0 +1,1 @@
+{"name":"wrong-first-write","framework":"checkpoint","expected_effects":2,"barrier":"provider_commit","occurrence":1,"control":"wrong_body","deadline":30}

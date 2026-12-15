@@ -42,6 +42,10 @@ def dbos_app(path, s, d, hook):
                 result = application()
         if not result.get("receipt"):
             raise ValueError("missing DBOS receipt")
-        return {"status": "completed", "resumed": resuming}
+        return {
+            "status": "completed",
+            "resumed": resuming,
+            "results": {"publish": result},
+        }
     finally:
         DBOS.destroy()

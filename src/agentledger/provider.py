@@ -1,5 +1,6 @@
 """Synthetic destination. Its own commits are independent of the workflow."""
 
+import hashlib
 import sqlite3
 import time
 import uuid
@@ -114,11 +115,16 @@ class Destination:
             c.row_factory = sqlite3.Row
             c.execute("begin")
             self.check_generation(c)
-            return {
+            evidence = {
                 table: [dict(x) for x in c.execute(sql)]
                 for table, sql in {
                     "requests": "select * from requests order by rowid",
-                    "effects": "select id,op,fp,k from publications order by id",
+                    "effects": "select id,op,fp,k,body from publications order by id",
                     "calls": "select * from calls order by rowid",
                 }.items()
             }
+            for effect in evidence["effects"]:
+                effect["body_digest"] = hashlib.sha256(
+                    effect.pop("body").encode()
+                ).hexdigest()
+            return evidence

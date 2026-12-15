@@ -8,8 +8,10 @@ import time
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
+from ..identity import digest
 from ..provider import Destination
 from .adapters import adapter
+from .audit import check, verdict
 from .oracle import violations
 from .scenarios import Scenario, supported
 
@@ -56,6 +58,7 @@ def trial(s: Scenario, commit=None):
     start = time.monotonic()
     data = dict(
         scenario=vars(s),
+        format=2,
         git_commit=commit or revision(),
         trace=[],
         fired=False,
@@ -152,24 +155,23 @@ def trial(s: Scenario, commit=None):
             data["recovery"] = time.monotonic() - killed
         if answer is not None:
             events = answer.pop("events", [])
-            bad = violations(data["evidence"], answer, events)
+            values = answer.get("results", {})
+            receipts = {k: v for k, v in values.items() if k in ("publish", "archive")}
+            bad = sorted(
+                set(violations(data["evidence"], answer, events, s.expected_effects))
+                | check(s, data["evidence"], answer["status"], receipts)
+            )
+            data.update(
+                receipts=receipts,
+                result_digests={k: digest(v) for k, v in values.items()},
+            )
             data.update(
                 status=answer["status"],
                 events=events,
                 violations=bad,
                 resumed=answer.get("resumed"),
             )
-            data["result"] = (
-                "INCONCLUSIVE"
-                if s.barrier != "none" and not data["fired"]
-                else "SAFETY_VIOLATION"
-                if bad
-                else "EXPECTED_SAFE_BLOCK"
-                if answer["status"] == "blocked" and s.contract == "unknown"
-                else "PASS"
-                if answer["status"] == "completed"
-                else "LIVENESS_TIMEOUT"
-            )
+            data["result"] = verdict(s, data["fired"], answer["status"], bad)
         elif data["result"] == "UNSUPPORTED_SCENARIO":
             data["result"] = "INCONCLUSIVE"
     return data

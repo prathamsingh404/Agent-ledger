@@ -11,18 +11,23 @@ from ..tools import Mock, registry
 REQUEST = {"output": "Collect sample totals"}
 
 
-def publication(s):
+def publication(s, name="publish"):
     return dict(
-        name="publish",
+        name=name,
         kind="publish",
-        arg={"$": "facts"},
+        arg={"$": "facts"} if name == "publish" else "Archive complete",
         contract={"mode": "unknown" if s.contract == "blind" else s.contract},
     )
 
 
-def publish(s, d, arg, hook):
-    op = operation("trial", "publish")
-    fp = digest([publication(s), arg])
+def publish(s, d, arg, hook, name="publish"):
+    op = operation("trial", name)
+    fp = digest([publication(s, name), arg])
+    last = name == ("archive" if s.expected_effects == 2 else "publish")
+    if last and s.control == "wrong_body":
+        arg = "incorrect content"
+    if last and s.control == "missing_write":
+        return {"receipt": 999, "op": op, "fp": fp}
     value = d.send(
         op, fp, op if s.contract == "idempotent" else None, arg, uuid.uuid4().hex
     )
@@ -59,8 +64,12 @@ def simple(path, s, d, hook):
         hook("ready", "trial")
         facts = once("plan", lambda: prepare(d))
         hook("after_plan", "facts")
-        once("publish", lambda: publish(s, d, facts, hook))
-        return {"status": "completed"}
+        receipts = {"publish": once("publish", lambda: publish(s, d, facts, hook))}
+        if s.expected_effects == 2:
+            receipts["archive"] = once(
+                "archive", lambda: publish(s, d, "Archive complete", hook, "archive")
+            )
+        return {"status": "completed", "results": receipts}
 
 
 def ledger(path, s, d, hook):
@@ -78,6 +87,8 @@ def ledger(path, s, d, hook):
         step("facts", "tool", {"$": "docs"}, tool="extract"),
         publication(s),
     )
+    if s.expected_effects == 2:
+        p["steps"].append(publication(s, "archive"))
     e.submit("trial", p)
     hook("ready", "trial")
     while e.inspect("trial")["status"] in ("running", "queued"):

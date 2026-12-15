@@ -15,6 +15,7 @@ class Scenario:
     occurrence: int = 1
     deadline: float = 15
     expected_effects: int = 1
+    control: str = "normal"
 
     def __post_init__(self):
         canonical(vars(self))
@@ -26,7 +27,11 @@ class Scenario:
             or type(self.occurrence) is not int
             or not 1 <= self.occurrence <= 20
             or not 0 < self.deadline <= 120
-            or self.expected_effects != 1
+            or type(self.expected_effects) is not int
+            or self.expected_effects not in (1, 2)
+            or type(self.deadline) not in (float, int)
+            or type(self.version) is not int
+            or self.control not in ("normal", "wrong_body", "missing_write")
         ):
             raise ValueError("scenario fields")
         if self.contract not in ("unknown", "idempotent", "reconcile", "blind"):
@@ -60,6 +65,14 @@ def capabilities(framework):
 
 
 def supported(s):
+    if s.expected_effects == 2 and s.framework not in (
+        "ledger",
+        "checkpoint",
+        "memory",
+    ):
+        return False
+    if s.control != "normal" and s.framework not in ("memory", "checkpoint"):
+        return False
     return s.barrier in capabilities(s.framework) and (
         (s.framework == "ledger" and s.contract != "blind")
         or (s.framework != "ledger" and s.contract in ("blind", "idempotent"))

@@ -1,0 +1,1 @@
+{"name":"publish-then-archive","framework":"ledger","expected_effects":2,"barrier":"provider_commit","occurrence":2,"deadline":30}

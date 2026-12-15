@@ -35,10 +35,13 @@ def graph(path, s, d, hook):
         prior = app.get_state(config)
         hook("ready", "trial")
         if "receipt" in prior.values:
-            return {"status": "completed"}
+            return {
+                "status": "completed",
+                "results": {"publish": prior.values["receipt"]},
+            }
         answer = app.invoke(
             None if prior.values else State(topic="samples"), config, durability="sync"
         )
         if "receipt" not in answer:
             raise ValueError("missing receipt")
-        return {"status": "completed"}
+        return {"status": "completed", "results": {"publish": answer["receipt"]}}

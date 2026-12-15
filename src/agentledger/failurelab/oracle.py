@@ -3,15 +3,18 @@
 from ..identity import digest
 
 
-def violations(evidence, result, events):
+def violations(evidence, result, events, expected=1):
     bad = set()
     req = evidence["requests"]
-    if len({(r["op"], r["fp"], r["k"]) for r in req}) > 1 or len(
+    identities = {(r["op"], r["fp"], r["k"]) for r in req}
+    if any((x["op"], x["fp"], x["k"]) not in identities for x in evidence["effects"]):
+        bad.add("I5")
+    if len(identities) > len({r["op"] for r in req}) or len(
         {r["attempt"] for r in req}
     ) != len(req):
         bad.add("I5")
-    if len(evidence["effects"]) > 1 or (
-        result["status"] == "completed" and len(evidence["effects"]) != 1
+    if len(evidence["effects"]) > expected or (
+        result["status"] == "completed" and len(evidence["effects"]) != expected
     ):
         bad.add("I6")
     completed = {}
@@ -65,7 +68,11 @@ def violations(evidence, result, events):
         ):
             bad.add("I7")
     if events:
-        actual = {k: digest(v) for k, v in result["results"].items()}
+        actual = (
+            result["result_digests"]
+            if "result_digests" in result
+            else {k: digest(v) for k, v in result["results"].items()}
+        )
         if completed.keys() != actual.keys():
             bad.add("I11")
         if completed != actual:
