@@ -1,0 +1,59 @@
+import sqlite3,json,time,uuid
+from contextlib import closing
+from ..identity import digest
+from ..effects import operation
+from ..tools import Mock,registry
+
+REQUEST={"output":"Collect sample totals"}
+def publication(s):
+    return dict(name="publish",kind="publish",arg={"$":"facts"},contract={"mode":"unknown" if s.contract=="blind" else s.contract})
+
+def publish(s,d,arg,hook):
+    op=operation("trial","publish")
+    fp=digest([publication(s),arg])
+    value=d.send(op,fp,op if s.contract=="idempotent" else None,arg,uuid.uuid4().hex)
+    hook("after_response",op)
+    return value
+
+def prepare(d):
+    out=Mock(d).generate("plan",REQUEST)
+    tools=registry()
+    d.count("docs","tool")
+    docs=tools["retrieve","1"].invoke(out)
+    d.count("facts","tool")
+    return tools["extract","1"].invoke(docs)
+
+def simple(path,s,d,hook):
+    with closing(sqlite3.connect(":memory:" if s.framework=="memory" else path/"steps.db",isolation_level=None)) as c:
+        c.execute("create table if not exists steps(name text primary key,result text)")
+        def once(n,fn):
+            old=c.execute("select result from steps where name=?",(n,)).fetchone()
+            if old:return json.loads(old[0])
+            value=fn()
+            c.execute("insert into steps values(?,?)",(n,json.dumps(value)))
+            return value
+        hook("ready","trial")
+        facts=once("plan",lambda:prepare(d))
+        hook("after_plan","facts")
+        once("publish",lambda:publish(s,d,facts,hook))
+        return {"status":"completed"}
+
+def ledger(path,s,d,hook):
+    from ..engine import Engine,step,plan
+    def observe(b,n):
+        hook(b,n)
+        if b=="after_commit" and n=="facts":hook("after_plan",n)
+    e=Engine(path/"ledger.db",observe,.45,provider=d)
+    p=plan(step("plan","model",REQUEST),step("docs","tool",{"$":"plan"},tool="retrieve"),step("facts","tool",{"$":"docs"},tool="extract"),publication(s))
+    e.submit("trial",p)
+    hook("ready","trial")
+    while e.inspect("trial")["status"] in ("running","queued"):
+        if not e.run("trial"):time.sleep(.015)
+    return dict(**e.inspect("trial"),events=e.db.validate("trial"))
+
+def adapter(name):
+    if name=="ledger":return ledger
+    if name=="graph":
+        from .graph import graph
+        return graph
+    return simple

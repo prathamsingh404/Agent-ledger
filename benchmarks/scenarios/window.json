@@ -1,0 +1,1 @@
+{"name":"publish-report","version":1,"seed":42,"framework":"ledger","contract":"idempotent","barrier":"provider_commit","occurrence":1,"deadline":15,"expected_effects":1}
