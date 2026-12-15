@@ -64,5 +64,7 @@ def dispatch(e,r,epoch,s,arg,fp):
         if action=="lookup" or (failure=="unknown" and contract.mode not in ("reconcile","idempotent")):
             record(c,r,op,contract,failure,"block","no_proof")
             move(c,r,"blocked","Unknown",op=op)
-        else:move(c,r,"queued","Retry")
+        else:
+            from .workers import retry
+            retry(c,r,s,failure=="unknown")
     return False,None

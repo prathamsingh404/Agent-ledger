@@ -4,6 +4,7 @@ import time
 import uuid
 import re
 from .storage import Store, row, results, validate, emit, Divergence
+from .workers import attempts,heartbeat
 from .identity import canonical,digest
 
 class Stale(RuntimeError): pass
@@ -24,9 +25,13 @@ def step(name,kind="value",arg=None,**options):
 def demo():
     return plan(step("one",arg=1),step("two",arg=[{"$":"one"},2]),step("three",arg={"$":"two"}))
 
+def a_budget(c,r):
+    return row(c,r)["epoch"]>10000
+
 def move(c,r,status,event,**data):
     current=row(c,r)["status"]
-    if current in ("completed","failed","cancelled"): raise Stale(current)
+    allowed={"running":{"failed","completed","blocked","queued","approval","timer","cancelled"},"queued":{"cancelled"},"blocked":{"queued","cancelled"},"approval":{"queued","failed","cancelled"},"timer":{"queued","cancelled"}}
+    if status not in allowed.get(current,set()): raise Stale(current)
     c.execute("update runs set status=?,owner=NULL,expires=0 where id=?",(status,r))
     emit(c,r,event,**data)
 
@@ -35,6 +40,7 @@ class Engine:
         self.provider=provider
         self.db=Store(path)
         self.hook=hook
+        if not lease>0:raise ValueError('lease')
         self.lease=lease
         self.worker=uuid.uuid4().hex
 
@@ -98,6 +104,10 @@ class Engine:
                 continue
             with self.db.tx() as c:
                 self.owned(c,r,epoch)
+                if attempts(c,r,n)>=s.get("attempts",3) or a_budget(c,r):
+                    unknown=c.execute("select 1 from effects where run=? and state in ('unknown','dispatched','blocked')",(r,)).fetchone()
+                    move(c,r,"blocked" if unknown else "failed","Exhausted",name=n)
+                    return
                 emit(c,r,"Attempt",name=n,fingerprint=fp,attempt=uuid.uuid4().hex)
             self.hook("before_step",n)
             if s["kind"]=="publish":
@@ -122,5 +132,6 @@ class Engine:
 
     def run(self,r=None):
         token=self.claim(r)
-        if token:self.execute(*token)
+        if token:
+            with heartbeat(self,token):self.execute(*token)
         return self.inspect(token[0]) if token else None
