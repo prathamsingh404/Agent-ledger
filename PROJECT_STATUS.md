@@ -46,3 +46,19 @@
 
 **Next milestone.** Fenced queue and retry limits.
 
+## Phase 3 / Coordination
+
+2026-12-15 at 12c787d
+
+**Objective and research.** Revisited Kleppmann and SQLite locking, AWS Builders Library Timeouts retries and backoff with jitter, Python 3.12 threading docs.
+
+**Implementation and decisions.** FIFO by due then creation. Each claim advances epoch. Heartbeats and optional jitter. Bounded poll concurrency.
+
+**Tests, experiments and evidence.** 17 Windows tests passed including 12 contenders, forced takeover, rejected epoch 1 after epoch 2 commit, long response renewal, shutdown and exhaustion.
+
+**Known failures, assumptions and outstanding scope.** Clock jumps, adapter stalls and remote calls outside the fence remain. Database unavailable means no progress.
+
+**Review.** Direct stale commit tried against actual SQL state. Older worker can still send remotely. Polling is enough for one host. Dependencies unchanged.
+
+**Next milestone.** Durable controls and workloads.
+
