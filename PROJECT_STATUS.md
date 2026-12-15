@@ -110,3 +110,19 @@
 
 **Next milestone.** Generated transition checks and finite state search.
 
+## Phase 7 / Advanced checks
+
+2026-12-15 at 58be09b
+
+**Objective and research.** Reviewed Hypothesis stateful testing, TLA+ tools, Python futures and HTTP server documentation.
+
+**Implementation and decisions.** Explicit BFS reference, generated action tests, retention and visibility cases, parallel mock reads, loopback server. Bind destination identity before dispatch.
+
+**Tests, experiments and evidence.** 60 tests passed on WSL2. Ruff and mypy passed. models/evidence.json records 84 keyed and 60 unkeyed states plus four failing policies.
+
+**Known failures, assumptions and outstanding scope.** No proof of implementation refinement, PostgreSQL, hostile adapters or container execution. Path identity assumes stable underlying storage.
+
+**Review.** Review exposed risk I5 when workers change destination. Fixed with persisted target digest and test_adapter_change. Artificial failures expose model weaknesses, and HTTP tests exercise a real socket. No added runtime dependencies.
+
+**Next milestone.** Freeze and measure.
+
