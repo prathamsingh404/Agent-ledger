@@ -1,0 +1,7 @@
+# System model and initial acceptance plan
+
+One trusted host, local filesystem, reliable SQLite transactions, trusted handlers and nondecreasing wall clock within the lease and key horizon. Processes may stop abruptly or stall, restart or race. Provider errors, delayed replies, lost responses, duplicate deliveries and invisible receipts are distinct from lock timeouts. Cancellation and expiring grants can race work. A process kill is distinct from an exception or power failure.
+
+I1–3 and I10–12. Check ordered event IDs, atomic state transitions, reused results, divergence and terminal immutability by reopening after kill, corrupting isolated copies and forcing rollback. I4. Attempt stale writes after a replacement commits. I5–7. Verify identity and contract against a separate provider's requests and effects. Require a duplicate in the unsafe control. I8–9. Bind approval to action and policy. Stop admission at the committed cancel boundary. In-flight effects may still happen.
+
+Eventual execution requires an available database, fair polling, remaining attempts, timely handlers, valid approval and provider cooperation. Test lease reclamation, retry, timer, approval and visible blocking separately. Blocked work is incomplete. No universal exactly-once delivery, autonomous undo, partition tolerance, multi-region availability, database-loss recovery, filesystem crash guarantee, malicious-worker protection, multi-tenancy, unbounded history or arbitrary code compatibility.
