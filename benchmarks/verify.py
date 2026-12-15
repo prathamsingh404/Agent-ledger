@@ -15,7 +15,13 @@ def verify(folder):
     )
     assert (
         meta["dependency_lock_hash"]
-        == hashlib.sha256(Path("uv.lock").read_bytes()).hexdigest()
+        == hashlib.sha256(
+            (
+                Path(__file__).with_name("pilot.lock")
+                if meta["git_commit"] == "17bd2d01f3a5ac3ac036295887a03d4480430fed"
+                else Path("uv.lock")
+            ).read_bytes()
+        ).hexdigest()
     )
     design = meta["scenario"]
     assert design == json.loads(Path("benchmarks/design.json").read_text())

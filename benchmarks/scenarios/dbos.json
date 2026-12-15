@@ -1,0 +1,1 @@
+{"name":"dbos-publication","framework":"dbos","contract":"idempotent","barrier":"provider_commit","deadline":60}

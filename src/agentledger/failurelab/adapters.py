@@ -93,4 +93,8 @@ def adapter(name):
         from .graph import graph
 
         return graph
+    if name == "dbos":
+        from .dbos_adapter import dbos_app
+
+        return dbos_app
     return simple

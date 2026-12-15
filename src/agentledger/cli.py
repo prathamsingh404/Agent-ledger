@@ -106,6 +106,7 @@ def doctor(e):
                 "agentledger",
                 "langgraph",
                 "langgraph-checkpoint-sqlite",
+                "dbos",
                 "psutil",
             )
         },
@@ -117,7 +118,10 @@ def doctor(e):
 
 def fault(a):
     if a.action == "capabilities":
-        return {k: capabilities(k) for k in ("memory", "checkpoint", "ledger", "graph")}
+        return {
+            k: capabilities(k)
+            for k in ("memory", "checkpoint", "ledger", "graph", "dbos")
+        }
     if a.action == "simulate":
         return simulate(a.seed, a.mode, a.faults.split(","))
     if a.action == "minimize":

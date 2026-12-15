@@ -17,6 +17,9 @@ agentledger = "agentledger.cli:main"
 [project.optional-dependencies]
 graph = ["langgraph>=1,<2","langgraph-checkpoint-sqlite>=3,<5"]
 bench = ["psutil>=6"]
+dbos = [
+    "dbos>=2,<3",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "hypothesis>=6","ruff","mypy","types-psutil"]

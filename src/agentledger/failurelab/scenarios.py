@@ -31,7 +31,7 @@ class Scenario:
             raise ValueError("scenario fields")
         if self.contract not in ("unknown", "idempotent", "reconcile", "blind"):
             raise ValueError("contract")
-        if self.framework not in ("ledger", "memory", "checkpoint", "graph"):
+        if self.framework not in ("ledger", "memory", "checkpoint", "graph", "dbos"):
             raise ValueError("framework")
         if not isinstance(self.barrier, str):
             raise ValueError("barrier")

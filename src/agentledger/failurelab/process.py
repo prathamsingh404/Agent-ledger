@@ -66,10 +66,10 @@ def trial(s: Scenario, commit=None):
         return data
     try:
         data["version"] = version(
-            "langgraph" if s.framework == "graph" else "agentledger"
+            {"graph": "langgraph", "dbos": "dbos"}.get(s.framework, "agentledger")
         )
     except PackageNotFoundError:
-        if s.framework == "graph":
+        if s.framework in ("graph", "dbos"):
             return data
         data["version"] = "source"
     ctx = mp.get_context("spawn")
@@ -153,7 +153,12 @@ def trial(s: Scenario, commit=None):
         if answer is not None:
             events = answer.pop("events", [])
             bad = violations(data["evidence"], answer, events)
-            data.update(status=answer["status"], events=events, violations=bad)
+            data.update(
+                status=answer["status"],
+                events=events,
+                violations=bad,
+                resumed=answer.get("resumed"),
+            )
             data["result"] = (
                 "INCONCLUSIVE"
                 if s.barrier != "none" and not data["fired"]
