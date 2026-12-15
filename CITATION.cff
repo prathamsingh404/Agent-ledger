@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the software and identify the exact commit used for experiments."
+title: AgentLedger
+type: software
+authors:
+  - name: AgentLedger contributors
+version: 0.1.0rc1
+repository-code: "https://github.com/prathamsingh404/Agent-ledger"
+license: MIT

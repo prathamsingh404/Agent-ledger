@@ -5,6 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "agentledger"
 version = "0.1.0rc1"
+license = "MIT"
 description = "Local durable workflows and provider-side recovery experiments"
 requires-python = ">=3.12,<3.15"
 dependencies = []
