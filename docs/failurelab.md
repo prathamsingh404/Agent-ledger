@@ -1,10 +1,10 @@
 # FailureLab field guide
 
-The reusable boundary is a portable scenario, a destination with independent persistence, a parent process and a framework-specific adapter. The simulator imports pure policy decisions. Memory, checkpoint and graph runs do not construct an Engine. To add an adapter implement the callable in failurelab/scenarios.py, register it in adapters.py and enumerate only the supported scenario pairs. Use a temporary fixture, never a live provider.
+The reusable boundary is a portable scenario, a destination with independent persistence, a parent process and a framework-specific adapter. The simulator imports pure policy decisions. Memory, checkpoint, graph and DBOS runs do not construct an Engine. To add an adapter implement the callable in failurelab/scenarios.py, register it in adapters.py and enumerate only the supported scenario pairs. Use a temporary fixture, never a live provider.
 
 ### Scenarios
 
-The JSON object is constrained by Scenario. Version 1 runs one synthetic research-and-publish application. Select framework ledger, memory, checkpoint or graph. Ledger accepts idempotent, reconcile or unknown. Other adapters accept idempotent or the deliberately unsafe blind mode. The physical expectation is one. The occurrence is one-based within the first worker. The deadline in seconds includes both workers. No more than one kill is requested.
+The JSON object is constrained by Scenario. Version 1 runs one synthetic research-and-publish application. Select framework ledger, memory, checkpoint, graph or dbos. Ledger accepts idempotent, reconcile or unknown. Other adapters accept idempotent or the deliberately unsafe blind mode. The physical expectation defaults to one. Set expected_effects to 2 on Ledger, checkpoint or memory for publication followed by an archive entry. The optional wrong_body and missing_write controls are limited to checkpoint and memory. HTTP transport supports Ledger at provider_commit. Its publisher runs in the parent and pauses before returning a response. The occurrence is one-based within the first worker. The deadline in seconds includes both workers. No more than one kill is requested.
 
 | Barrier | Meaning |
 |---|---|
@@ -21,7 +21,7 @@ The JSON object is constrained by Scenario. Version 1 runs one synthetic researc
 | before_commit / after_commit | Inside the step transaction / after it closes |
 | before_renew | Heartbeat thread is about to try a renewal. The short workload may finish first. |
 
-Only the first six rows are shared. Approval and cancellation hooks belong to runtime tests. A scenario naming a missing barrier is unsupported. A supported but unreached barrier is inconclusive. If the process cannot start or report a valid outcome, inspect the harness error or deadline separately. Replay compares classification and invariant names, never raw timestamps or random attempt IDs.
+The first six rows are shared in the single-publication SQLite fixture. Approval and cancellation hooks belong to runtime tests. A scenario naming a missing barrier is unsupported. A supported but unreached barrier is inconclusive. If the process cannot start or report a valid outcome, inspect the harness error or deadline separately. Replay compares classification and invariant names, never raw timestamps or random attempt IDs.
 
 ### Reading evidence
 

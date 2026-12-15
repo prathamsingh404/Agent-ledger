@@ -157,3 +157,15 @@
 **Review.** The implementation is local and contract dependent. The strongest evidence comes from independent rows and unsafe controls. Idempotency already solves much of the tested problem. A basic checkpoint is simpler and faster here. The model and simulator are bounded. Neither replaces process testing. Externally visible effects still depend on stable provider behavior. Each optional dependency serves testing, measurement or the comparison. The README describes reproducible commands. No claim of universal delivery, formal proof or independent adoption.
 
 **Next milestone.** Candidate tag and repository verification. Investigate container fault testing, longer-lived comparison workers and delayed remote clients before expanding the guarantee.
+
+## 2026-12-15 follow-up on main
+
+**Objective.** Review the original candidate, reproduce weaknesses, extend external comparisons and improve operator evidence. The research and initial failure probes are in docs/research/recovery-review.md.
+
+**Decisions.** Keep the original candidate tag intact. Test the second workflow engine with local SQLite and automatic startup recovery. Add a surviving HTTP publisher, two-operation checks, generation binding, an operator queue and offline trace verification. No paid services. New work is unreleased.
+
+**Evidence.** The 72-test baseline passed. After changes, 88 tests passed on native Windows and Linux. Ruff and mypy passed. The dependency audit covered 65 packages. A wheel installed independently and ran the demo. The README SDK example ran twice with one resulting publication. The HTML report opened in the local browser and the wrong-content case exposed its worker transition and raw trace. Follow-up experimental revision 0b18bf4 produced eleven matching scenarios and the new 60-trial dataset. Both campaign verifiers passed. See docs/follow-up.md for denominators and limitations.
+
+**Known limits.** Three timed faults missed in the second campaign. Never count them as successful injections. The shared service and model are synthetic. The destination check cannot detect a restored copy with the same generation. A new DBOS comparison tests SQLite only. Public or cloud deployment, Docker, a live model and third-party evaluation remain unverified.
+
+**Next investigation.** A versioned destination with independent restore detection and long-lived workers would test the two largest outstanding assumptions.

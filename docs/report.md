@@ -1,5 +1,7 @@
 # AgentLedger: Contract-aware recovery at the publication boundary
 
+> This report describes the original pilot. See the [follow-up review](follow-up.md) for a fresh campaign, DBOS tests and content checks on main.
+
 Technical report for 0.1.0rc1, December 15, 2026. Local engineering study, without peer review.
 
 ## Abstract

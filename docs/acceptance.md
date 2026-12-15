@@ -24,7 +24,7 @@ Read this alongside [phase reviews](../PROJECT_STATUS.md), [known limitations](l
 | 18. Executable invariants | fault oracle, storage validation and dedicated tests below |
 | 19. Negative controls | test_window.py, test_safety.py, test_lab.py and models/evidence.json |
 | 20. Baselines | memory, two-stage checkpoint, LangGraph and no-lookup Ledger |
-| 21. Established integration | LangGraph SQLite adapter, test_graph.py and E6 |
+| 21. Established integration | LangGraph SQLite adapter, test_graph.py, E6 and follow-up test_dbos.py |
 | 22. Measurements | results/raw and generated Markdown under results/processed |
 | 23. Research record | research/ and decisions/ |
 | 24. Limitations | limitations.md and threat-model.md |
@@ -50,6 +50,6 @@ Bounded progress is tested by queue contention and expired takeover, live renewa
 
 ## Scope choices and open validation
 
-The detailed proposal contains examples and optional directions as well as gates. The implementation uses synchronous Python threads and strict JSON instead of an async orchestration language or a public service. LangGraph is the one measured external system. The finite checker is implemented in Python. Synthetic compensation records a correction. No arbitrary inverse operations run. Only scripted branches support parallelism. The harness accepts a single process barrier and one replacement. Multi-fault reduction is limited to simulation. The CLI covers common local workflows using shorter command names. Structured events and CLI counts provide local visibility. Metrics outside the campaign, such as live token cost, continuous peak resource monitoring, independent true time of first defect and statistically powered tail comparisons, remain unmeasured.
+The detailed proposal contains examples and optional directions as well as gates. The implementation uses synchronous Python threads and strict JSON instead of an async orchestration language or a public service. LangGraph is the external system in the timed comparison. A separate follow-up suite covers DBOS and LangGraph. The finite checker is implemented in Python. Synthetic compensation records a correction. No arbitrary inverse operations run. Only scripted branches support parallelism. The harness accepts a single process barrier and one replacement. Multi-fault reduction is limited to simulation. The CLI covers common local workflows using shorter command names. Structured events and CLI counts provide local visibility. Metrics outside the campaign, such as live token cost, continuous peak resource monitoring, independent true time of first defect and statistically powered tail comparisons, remain unmeasured.
 
 Docker was not on PATH. A separately hosted container service and remote network failures were not validated. No live Ollama server responded. The core process tests require neither. See the limitations document for other exclusions.
