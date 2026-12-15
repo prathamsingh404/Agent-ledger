@@ -1,0 +1,1 @@
+Can receipt visibility be distinguished from non-application without a final negative read? What if a paused client arrives after key retirement? How should revocation constrain reconciliation? Can shared scenarios preserve the same before-response boundary across durable frameworks? See the frozen campaign for the narrower tested questions.
