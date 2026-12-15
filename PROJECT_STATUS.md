@@ -14,3 +14,19 @@
 
 **Next milestone.** Restartable sequential plans.
 
+## Phase 1 / Durable plans
+
+2026-12-15 at 37e353d
+
+**Objective and research.** Verify interrupted sequences against SQLite transaction and backup docs in ADR 2.
+
+**Implementation and decisions.** CLI, plan hash, per-step results, ordered checksummed journal and recovery validation.
+
+**Tests, experiments and evidence.** Windows pytest 5 passed. Child kill on each side of commit gave two attempts before commit versus one after. Backup, corruption and lock rollback checked.
+
+**Known failures, assumptions and outstanding scope.** One coordinator clock. Commit callback is instrumentation only. No external protection yet.
+
+**Review.** DB reopen and child exit corroborate callbacks. Hashes do not authenticate state. State rows avoid a second replay language.
+
+**Next milestone.** External outcomes.
+
