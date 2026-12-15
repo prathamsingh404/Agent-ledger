@@ -10,8 +10,16 @@ from .identity import canonical
 from .provider import Destination
 
 
-def server(path, port=0, fault="", visibility=0, delay=0, host="127.0.0.1"):
-    d = Destination(path, fault=fault, visibility=visibility, delay=delay)
+def server(
+    path,
+    port=0,
+    fault="",
+    visibility=0,
+    delay=0,
+    host="127.0.0.1",
+    hook=lambda *a: None,
+):
+    d = Destination(path, hook, fault=fault, visibility=visibility, delay=delay)
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -45,22 +53,27 @@ def server(path, port=0, fault="", visibility=0, delay=0, host="127.0.0.1"):
             except (KeyError, TypeError, ValueError):
                 self.send_error(400)
                 return
-            self.send_response(200)
-            self.send_header("Content-Length", str(len(raw)))
-            self.end_headers()
-            self.wfile.write(raw)
+            try:
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+            except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+                # The client may be killed while the server owns the receipt.
+                self.close_connection = True
 
     return ThreadingHTTPServer((host, port), Handler)
 
 
 class HTTP:
-    def __init__(self, port):
+    def __init__(self, port, timeout=5):
+        self.timeout = timeout
         self.port = port
         self.generation = self.request("/identity", {})["generation"]
         self.identity = f"loopback:{port}:{self.generation}"
 
     def request(self, path, body):
-        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=self.timeout)
         try:
             conn.request(
                 "POST",

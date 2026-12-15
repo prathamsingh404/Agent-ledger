@@ -1,0 +1,1 @@
+{"name":"publisher-survives","framework":"ledger","contract":"reconcile","transport":"http","barrier":"provider_commit","deadline":30}

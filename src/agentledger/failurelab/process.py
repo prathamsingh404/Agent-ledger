@@ -8,6 +8,7 @@ import time
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
+from ..effects import Provider
 from ..identity import digest
 from ..provider import Destination
 from .adapters import adapter
@@ -28,7 +29,7 @@ def revision():
         return "unavailable"
 
 
-def child(path, s, pipe):
+def child(path, s, pipe, port):
     import os
 
     for flag in ("LANGCHAIN_TRACING", "LANGCHAIN_TRACING_V2", "LANGSMITH_TRACING"):
@@ -46,7 +47,19 @@ def child(path, s, pipe):
                 pipe.recv()
 
     try:
-        d = Destination(path / "oracle.db", hook)
+        d: Provider
+        if port is None:
+            d = Destination(path / "oracle.db", hook)
+        else:
+            from ..service import HTTP
+
+            counter = Destination(path / "oracle.db")
+
+            class Publisher(HTTP):
+                def count(self, name, category):
+                    return counter.count(name, category)
+
+            d = Publisher(port, timeout=s.deadline + 2)
         pipe.send(("result", adapter(s.framework)(path, s, d, hook)))
     except Exception as ex:
         pipe.send(("error", type(ex).__name__))
@@ -76,7 +89,12 @@ def trial(s: Scenario, commit=None):
             return data
         data["version"] = "source"
     ctx = mp.get_context("spawn")
-    with tempfile.TemporaryDirectory() as folder:
+    from .loopback import endpoint
+
+    with (
+        tempfile.TemporaryDirectory() as folder,
+        endpoint(Path(folder), s) as (port, points, release),
+    ):
         path = Path(folder)
         d = Destination(path / "oracle.db")
         deadline = start + s.deadline
@@ -85,7 +103,7 @@ def trial(s: Scenario, commit=None):
         for generation in (1, 2):
             spec = s if generation == 1 else Scenario(**{**vars(s), "barrier": "none"})
             parent, worker = ctx.Pipe()
-            proc = ctx.Process(target=child, args=(path, spec, worker))
+            proc = ctx.Process(target=child, args=(path, spec, worker, port))
             proc.start()
             worker.close()
             random_at = None
@@ -99,7 +117,9 @@ def trial(s: Scenario, commit=None):
                     if random_at is not None and now >= random_at:
                         fire = proc.is_alive()
                         break
-                    if not parent.poll(
+                    if not points.empty():
+                        msg = points.get_nowait()
+                    elif not parent.poll(
                         min(
                             0.05,
                             deadline - now,
@@ -107,7 +127,8 @@ def trial(s: Scenario, commit=None):
                         )
                     ):
                         continue
-                    msg = parent.recv()
+                    else:
+                        msg = parent.recv()
                     if msg[0] == "result":
                         answer = msg[1]
                         break
@@ -144,6 +165,7 @@ def trial(s: Scenario, commit=None):
                 parent.close()
             if not fire:
                 break
+            release.set()
             killed = time.monotonic()
             data.update(
                 fired=bool(proc.exitcode), exitcode=proc.exitcode, at_kill=d.evidence()

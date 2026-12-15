@@ -16,6 +16,7 @@ class Scenario:
     deadline: float = 15
     expected_effects: int = 1
     control: str = "normal"
+    transport: str = "sqlite"
 
     def __post_init__(self):
         canonical(vars(self))
@@ -31,6 +32,7 @@ class Scenario:
             or self.expected_effects not in (1, 2)
             or type(self.deadline) not in (float, int)
             or type(self.version) is not int
+            or self.transport not in ("http", "sqlite")
             or self.control not in ("normal", "wrong_body", "missing_write")
         ):
             raise ValueError("scenario fields")
@@ -65,6 +67,10 @@ def capabilities(framework):
 
 
 def supported(s):
+    if s.transport == "http" and (
+        s.framework != "ledger" or s.barrier != "provider_commit"
+    ):
+        return False
     if s.expected_effects == 2 and s.framework not in (
         "ledger",
         "checkpoint",
