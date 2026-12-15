@@ -1,0 +1,128 @@
+{
+  "experiment_id": "a6b61a9621b94b509376d9bacb09069b",
+  "timestamp": "2026-12-15T08:29:42.945370+00:00",
+  "git_commit": "17bd2d01f3a5ac3ac036295887a03d4480430fed",
+  "dirty_working_tree_status": false,
+  "framework_versions": {
+    "agentledger": "0.1.0rc1",
+    "langgraph": "1.3.3",
+    "langgraph-checkpoint-sqlite": "3.2.0",
+    "psutil": "7.2.2"
+  },
+  "dependency_lock_hash": "5b859b7b40f2c02a25f05c0bf24f77eeb9197f00f603cf268336180717fad11d",
+  "hardware": {
+    "cpu": "x86_64",
+    "logical": 16,
+    "ram": 12081881088
+  },
+  "operating_system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "database_version": "3.45.1",
+  "database_settings": "Ledger DELETE FULL FK, graph SqliteSaver defaults, provider sqlite3 defaults",
+  "workload": "prepare then publish, separate takeover and ten-step batch",
+  "scenario": {
+    "version": 1,
+    "seed": 1215,
+    "blocks": 4,
+    "deadline": 30,
+    "lease_seconds": 0.45,
+    "arms": [
+      [
+        "ledger",
+        "idempotent",
+        "none"
+      ],
+      [
+        "memory",
+        "idempotent",
+        "none"
+      ],
+      [
+        "checkpoint",
+        "idempotent",
+        "none"
+      ],
+      [
+        "graph",
+        "idempotent",
+        "none"
+      ],
+      [
+        "ledger",
+        "idempotent",
+        "provider_commit"
+      ],
+      [
+        "memory",
+        "idempotent",
+        "provider_commit"
+      ],
+      [
+        "checkpoint",
+        "idempotent",
+        "provider_commit"
+      ],
+      [
+        "graph",
+        "idempotent",
+        "provider_commit"
+      ],
+      [
+        "ledger",
+        "unknown",
+        "provider_commit"
+      ],
+      [
+        "ledger",
+        "reconcile",
+        "provider_commit"
+      ],
+      [
+        "memory",
+        "blind",
+        "provider_commit"
+      ],
+      [
+        "graph",
+        "blind",
+        "provider_commit"
+      ],
+      [
+        "checkpoint",
+        "blind",
+        "provider_commit"
+      ],
+      [
+        "checkpoint",
+        "blind",
+        "random"
+      ],
+      [
+        "ledger",
+        "idempotent",
+        "after_plan"
+      ]
+    ],
+    "workers": [
+      1,
+      2,
+      4
+    ],
+    "jobs": 8
+  },
+  "random_seed": 1215,
+  "concurrency": [
+    1,
+    1,
+    2,
+    4
+  ],
+  "retry_budget": "one replacement, zero transport retries",
+  "durability_profile": "see docs/methodology.md",
+  "execution_status": "finished",
+  "result_file_paths": [
+    "trials.jsonl",
+    "batches.jsonl",
+    "takeovers.jsonl"
+  ]
+}
