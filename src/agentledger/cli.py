@@ -38,6 +38,10 @@ def parser():
     sub = p.add_subparsers(dest="command", required=True)
     for cmd in ("init", "doctor"):
         sub.add_parser(cmd)
+    for action in ("inbox", "sweep"):
+        q = sub.add_parser(action)
+        q.add_argument("--limit", type=int, default=50)
+        q.add_argument("--after", default="")
     w = sub.add_parser("worker")
     w.add_argument("--concurrency", type=int, default=1)
     for cmd in (
@@ -154,12 +158,16 @@ def execute(a):
         return (run if a.action == "run" else report)(a.path)
     provider = (
         Destination(a.db + ".provider.db")
-        if cmd in ("demo", "run", "worker", "reconcile")
+        if cmd in ("demo", "run", "worker", "reconcile", "sweep")
         else None
     )
     e = Engine(a.db, provider=provider)
     if cmd in ("init", "doctor"):
         return doctor(e)
+    if cmd in ("inbox", "sweep"):
+        from .operations import inbox, sweep
+
+        return (inbox if cmd == "inbox" else sweep)(e, a.limit, a.after)
     if cmd == "backup":
         e.db.backup(a.path)
         return {"backup": a.path}
@@ -214,6 +222,7 @@ def main():
             or result.get("same_class") is False
             or result.get("status") == "failed"
             or result.get("confirmed") is False
+            or bool(result.get("remaining_in_batch"))
         ):
             return 1
     except (

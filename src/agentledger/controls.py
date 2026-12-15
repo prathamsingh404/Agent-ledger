@@ -135,17 +135,22 @@ def reconcile(e, r, name):
         a = c.execute(
             "select * from effects where run=? and name=?", (r, name)
         ).fetchone()
-        if not a or row(c, r)["status"] not in ("blocked", "cancelled"):
+        if (
+            not a
+            or a["state"] not in ("unknown", "blocked", "dispatched")
+            or row(c, r)["status"] not in ("blocked", "cancelled")
+        ):
             raise ValueError("no unresolved operation")
     receipt = e.provider.lookup(a["op"], a["fp"])
     if (
-        not receipt
+        not isinstance(receipt, dict)
         or receipt.get("op") != a["op"]
         or receipt.get("fp") != a["fp"]
         or not receipt.get("receipt")
     ):
         return False
     with e.db.tx() as c:
+        validate(c, r)
         run = row(c, r)
         if run["status"] not in ("blocked", "cancelled"):
             raise ValueError("changed state")
