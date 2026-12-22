@@ -173,3 +173,7 @@
 ## Workflow maintenance
 
 The audit regression suite passed locally (5 tests with `python -m pytest -q tests/test_audit.py`). Ruff passed on src and tests. These checks cover audit behavior and static errors. They leave the recovery campaign and installed wheel to the workflow.
+
+## Reading recovery suite outcomes
+
+Run `agentledger fault suite .local/fresh-run --full` with an unused directory, then `agentledger fault verify-suite .local/fresh-run`. The latest local run matched all 11 expected outcomes, including deliberately unsafe controls. The local test suite passed 88 tests.

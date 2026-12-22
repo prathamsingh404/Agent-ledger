@@ -18,7 +18,10 @@ jobs:
       - run: uv sync --locked --all-extras
       - run: uv run --no-sync ruff check src models tests benchmarks examples
       - run: uv run --no-sync mypy src
-      - run: uv run --no-sync python -m pytest -q
+      - run: |
+          uv pip install --python .venv coverage==7.18.0
+          uv run --no-sync python -m coverage run --branch --source=agentledger -m pytest -q
+          uv run --no-sync python -m coverage report --skip-covered
       - run: uv run --no-sync python examples/recovery.py
       - run: uv run --no-sync python benchmarks/verify.py results/raw/a6b61a9621b94b509376d9bacb09069b
       - run: uv run --no-sync python benchmarks/verify.py results/raw/29d428f70bdf46568bb9f2bff8570f7e
