@@ -169,3 +169,7 @@
 **Known limits.** Three timed faults missed in the second campaign. Never count them as successful injections. The shared service and model are synthetic. The destination check cannot detect a restored copy with the same generation. A new DBOS comparison tests SQLite only. Public or cloud deployment, Docker, a live model and third-party evaluation remain unverified.
 
 **Next investigation.** A versioned destination with independent restore detection and long-lived workers would test the two largest outstanding assumptions.
+
+## Workflow maintenance
+
+The audit regression suite passed locally (5 tests with `python -m pytest -q tests/test_audit.py`). Ruff passed on src and tests. These checks cover audit behavior and static errors. They leave the recovery campaign and installed wheel to the workflow.
